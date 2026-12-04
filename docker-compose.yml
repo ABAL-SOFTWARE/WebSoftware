@@ -24,12 +24,25 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8090:80"
+      - "${WP_PORT:-8090}:80"
+    expose:
+      - "80"
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
+      WP_URL: ${WP_URL:-http://localhost:8090}
+      WORDPRESS_CONFIG_EXTRA: |
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && strpos($$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https') !== false) {
+          $$_SERVER['HTTPS'] = 'on';
+        }
+        $$host = !empty($$_SERVER['HTTP_X_FORWARDED_HOST']) ? trim(explode(',', $$_SERVER['HTTP_X_FORWARDED_HOST'])[0]) : ($$_SERVER['HTTP_HOST'] ?? '');
+        if (!empty($$host)) {
+          $$proto = (!empty($$_SERVER['HTTPS']) && $$_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+          define('WP_HOME', $$proto . '://' . $$host);
+          define('WP_SITEURL', $$proto . '://' . $$host);
+        }
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
@@ -48,6 +61,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
+      WP_URL: ${WP_URL:-http://localhost:8090}
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
@@ -61,7 +75,7 @@ services:
         until wp db check --allow-root >/dev/null 2>&1; do sleep 2; done
         if ! wp core is-installed --allow-root; then
           wp core install \
-            --url="http://localhost:8090" \
+            --url="${WP_URL:-http://localhost:8090}" \
             --title="Softro WP" \
             --admin_user="admin" \
             --admin_password="admin123" \
@@ -85,9 +99,12 @@ services:
         wp post meta update "$$HOME_ID" _elementor_version 4.4.2 --allow-root
         wp post meta update "$$HOME_ID" _wp_page_template elementor_header_footer --allow-root
         wp eval "update_post_meta((int)$$HOME_ID, '_elementor_data', wp_slash(file_get_contents('/var/www/html/wp-content/themes/softro-wp/elementor-home-data.json')));" --allow-root
+        wp option update home "$$WP_URL" --allow-root
+        wp option update siteurl "$$WP_URL" --allow-root
+        wp elementor replace-urls "http://localhost:8090" "$$WP_URL" --allow-root || true
         wp elementor flush-css --allow-root || true
         wp rewrite structure '/%postname%/' --hard --allow-root
-        echo "WordPress + Elementor + Softro WP ready at http://localhost:8090"
+        echo "WordPress + Elementor + Softro WP ready at $$WP_URL"
 
 volumes:
   db_data:

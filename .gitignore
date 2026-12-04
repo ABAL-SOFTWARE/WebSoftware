@@ -15,7 +15,7 @@ wp-content/backup-db/
 wp-content/wflogs/
 wp-content/debug.log
 wp-content/advanced-cache.php
-wp-content/object-cache.php
+wp-content/object-cache.phphttps://softro-wp.egenstheme.com/software/?mode=dark
 
 # Database dumps & backups
 *.sql
