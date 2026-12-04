@@ -1,0 +1,94 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: softro_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:latest
+    container_name: softro_wordpress
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8090:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
+
+  wpcli:
+    image: wordpress:cli
+    container_name: softro_wpcli
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        echo "Waiting for WordPress files..."
+        until [ -f /var/www/html/wp-config.php ]; do sleep 2; done
+        echo "Waiting for database connection..."
+        until wp db check --allow-root >/dev/null 2>&1; do sleep 2; done
+        if ! wp core is-installed --allow-root; then
+          wp core install \
+            --url="http://localhost:8090" \
+            --title="Softro WP" \
+            --admin_user="admin" \
+            --admin_password="admin123" \
+            --admin_email="admin@localhost.local" \
+            --skip-email \
+            --allow-root
+        fi
+        wp plugin install elementor --activate --allow-root
+        wp theme activate softro-wp --allow-root
+        HOME_ID=$$(wp post list --post_type=page --name=inicio --field=ID --allow-root)
+        if [ -z "$$HOME_ID" ]; then
+          HOME_ID=$$(wp post create --post_type=page --post_title="Inicio" --post_name="inicio" --post_status=publish --porcelain --allow-root)
+        fi
+        wp option update blogname "Alesstec Software" --allow-root
+        wp option update blogdescription "Desarrollo de Software a Medida en Lima, Perú" --allow-root
+        wp option update show_on_front page --allow-root
+        wp option update page_on_front "$$HOME_ID" --allow-root
+        wp option update elementor_experiment-container active --allow-root
+        wp post meta update "$$HOME_ID" _elementor_edit_mode builder --allow-root
+        wp post meta update "$$HOME_ID" _elementor_template_type wp-page --allow-root
+        wp post meta update "$$HOME_ID" _elementor_version 4.4.2 --allow-root
+        wp post meta update "$$HOME_ID" _wp_page_template elementor_header_footer --allow-root
+        wp eval "update_post_meta((int)$$HOME_ID, '_elementor_data', wp_slash(file_get_contents('/var/www/html/wp-content/themes/softro-wp/elementor-home-data.json')));" --allow-root
+        wp elementor flush-css --allow-root || true
+        wp rewrite structure '/%postname%/' --hard --allow-root
+        echo "WordPress + Elementor + Softro WP ready at http://localhost:8090"
+
+volumes:
+  db_data:
+  wp_data:
