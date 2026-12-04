@@ -1,552 +1,613 @@
 [
-  {
-    "id": "a0c8bd6",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Hero",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
+    {
+        "id": "a0c8bd6",
+        "elType": "container",
+        "settings": {
+            "_title": "Hero",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "120",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "90",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "80",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "dd89ffc",
+                "elType": "widget",
+                "settings": {
+                    "title": "Desarrollo de Software a Medida e Innovación Digital",
+                    "video_url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/home2-banner-video.mp4",
+                    "form_badge": "Asesoría Express",
+                    "form_title": "Escríbanos:",
+                    "form_btn_text": "Solicite Su Asesoría Gratuita",
+                    "form_whatsapp": "51986713925"
+                },
+                "elements": [],
+                "widgetType": "softro_hero"
+            }
+        ],
+        "isInner": false
     },
-    "elements": [
-      {
-        "id": "dd89ffc",
-        "elType": "widget",
-        "widgetType": "softro_hero",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "a30e07d",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "About & Counter",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
+    {
+        "id": "747eecd",
+        "elType": "container",
+        "settings": {
+            "_title": "Trusted Clients",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "120",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "90",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "80",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "e534788",
+                "elType": "widget",
+                "settings": {
+                    "title": "Empresas en Perú que Confían en Alesstec",
+                    "logos": [
+                        {
+                            "logo": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png"
+                            },
+                            "alt": "GateGourmet",
+                            "_id": "04531ab"
+                        },
+                        {
+                            "logo": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png"
+                            },
+                            "alt": "Hotel Costa del Sol",
+                            "_id": "efd541f"
+                        },
+                        {
+                            "logo": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-myg.png"
+                            },
+                            "alt": "M&G Concesiones",
+                            "_id": "d013b7a"
+                        },
+                        {
+                            "logo": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-papajohns.webp"
+                            },
+                            "alt": "Papa John's",
+                            "_id": "870e64c"
+                        },
+                        {
+                            "logo": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-prestamype.webp"
+                            },
+                            "alt": "Prestamype",
+                            "_id": "01a4d45"
+                        },
+                        {
+                            "logo": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-bigbox.webp"
+                            },
+                            "alt": "Bigbox",
+                            "_id": "1c2ee34"
+                        }
+                    ]
+                },
+                "elements": [],
+                "widgetType": "softro_clients"
+            }
+        ],
+        "isInner": false
     },
-    "elements": [
-      {
-        "id": "7e1a4d5",
-        "elType": "widget",
-        "widgetType": "softro_about",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "ebf3d77",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Services",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
+    {
+        "id": "c927f63",
+        "elType": "container",
+        "settings": {
+            "_title": "Industries",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "120",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "90",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "80",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "2534efc",
+                "elType": "widget",
+                "settings": {
+                    "subtitle": "Sectores que Impulsamos",
+                    "title": "Industrias que Transformamos con Software",
+                    "lead": "Soluciones adaptadas a cada industria en Perú",
+                    "btn_text": "Ver Más",
+                    "items": [
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img.webp"
+                            },
+                            "pct": "98",
+                            "metric": "Efectividad",
+                            "img2": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-right-img1.webp"
+                            },
+                            "title": "Retail y Concesionarios",
+                            "url": {
+                                "url": "https://alesstec.com/#services"
+                            },
+                            "desc": "Control de ventas, inventarios, puntos de venta y reportes en tiempo real para concesionarios y comercios.",
+                            "_id": "75e5cf4"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img2.webp"
+                            },
+                            "pct": "96",
+                            "metric": "Efectividad",
+                            "img2": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-right-img2.webp"
+                            },
+                            "title": "Finanzas y Fintech",
+                            "url": {
+                                "url": "https://alesstec.com/#services"
+                            },
+                            "desc": "Plataformas seguras, análisis de indicadores financieros y flujos automatizados.",
+                            "_id": "48f85fe"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img3.webp"
+                            },
+                            "pct": "95",
+                            "metric": "Efectividad",
+                            "img2": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-right-img3.webp"
+                            },
+                            "title": "Logística y Transporte",
+                            "url": {
+                                "url": "https://alesstec.com/#services"
+                            },
+                            "desc": "Trazabilidad operativa, control de flotas y gestión documental.",
+                            "_id": "ade6469"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img4.webp"
+                            },
+                            "pct": "97",
+                            "metric": "Efectividad",
+                            "img2": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-right-img4.webp"
+                            },
+                            "title": "E-commerce y Ventas",
+                            "url": {
+                                "url": "https://alesstec.com/#services"
+                            },
+                            "desc": "Tiendas online rápidas integradas con stock y pasarelas de pago locales.",
+                            "_id": "958775e"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img5.webp"
+                            },
+                            "pct": "95",
+                            "metric": "Efectividad",
+                            "img2": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-right-img5.webp"
+                            },
+                            "title": "Educación y EdTech",
+                            "url": {
+                                "url": "https://alesstec.com/#services"
+                            },
+                            "desc": "Aulas virtuales, portales académicos e infraestructura estable.",
+                            "_id": "96253b7"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img6.webp"
+                            },
+                            "pct": "99",
+                            "metric": "Efectividad",
+                            "img2": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-right-img6.webp"
+                            },
+                            "title": "Hotelería y Catering",
+                            "url": {
+                                "url": "https://alesstec.com/#services"
+                            },
+                            "desc": "Sistemas críticos de alta disponibilidad para operaciones 24/7.",
+                            "_id": "512a823"
+                        }
+                    ]
+                },
+                "elements": [],
+                "widgetType": "softro_industries"
+            }
+        ],
+        "isInner": false
     },
-    "elements": [
-      {
-        "id": "ccf869e",
-        "elType": "widget",
-        "widgetType": "softro_services",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "fc0516e",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Portfolio",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
+    {
+        "id": "c80b3f2",
+        "elType": "container",
+        "settings": {
+            "_title": "Case Studies",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "120",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "90",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "80",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "0dd7f30",
+                "elType": "widget",
+                "settings": [],
+                "elements": [],
+                "widgetType": "softro_case_study"
+            }
+        ],
+        "isInner": false
     },
-    "elements": [
-      {
-        "id": "e53a41e",
-        "elType": "widget",
-        "widgetType": "softro_portfolio",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "9ac23f4",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Process",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
+    {
+        "id": "ae62ada",
+        "elType": "container",
+        "settings": {
+            "_title": "Testimonials",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "120",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "90",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "80",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "661ae3c",
+                "elType": "widget",
+                "settings": {
+                    "subtitle": "Testimonios",
+                    "title": "Lo que Dicen Nuestros Clientes",
+                    "items": [
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img.webp"
+                            },
+                            "logo_light": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-myg.png"
+                            },
+                            "logo_dark": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-myg.png"
+                            },
+                            "quote": "Alesstec desarrolló un sistema a medida que automatiza ventas e inventario, con reportes en tiempo real y alertas de stock mínimo.",
+                            "name": "M&G Concesiones",
+                            "role": "Software de Ventas e Inventario",
+                            "_id": "6c78645"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img2.webp"
+                            },
+                            "logo_light": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png"
+                            },
+                            "logo_dark": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png"
+                            },
+                            "quote": "Su intervención fue eficiente y personalizada, y aseguró la continuidad operativa de nuestros sistemas críticos.",
+                            "name": "GateGourmet",
+                            "role": "Continuidad Operativa TI",
+                            "_id": "70ed899"
+                        },
+                        {
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img3.webp"
+                            },
+                            "logo_light": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png"
+                            },
+                            "logo_dark": {
+                                "url": "/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png"
+                            },
+                            "quote": "Nos entregaron equipos y software listos para uso inmediato, con redes estables para todas nuestras actividades.",
+                            "name": "Hotel Costa del Sol",
+                            "role": "Implementación Tecnológica",
+                            "_id": "b37d909"
+                        }
+                    ]
+                },
+                "elements": [],
+                "widgetType": "softro_testimonial"
+            }
+        ],
+        "isInner": false
     },
-    "elements": [
-      {
-        "id": "eaa7961",
-        "elType": "widget",
-        "widgetType": "softro_process",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "747eecd",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Trusted Clients",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
+    {
+        "id": "9ac23f4",
+        "elType": "container",
+        "settings": {
+            "_title": "Process",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "120",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "90",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "80",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "eaa7961",
+                "elType": "widget",
+                "settings": {
+                    "subtitle": "Nuestro Proceso",
+                    "title": "Cómo Transformamos Retos en Software Real",
+                    "lead": "Metodología ágil paso a paso",
+                    "items": [
+                        {
+                            "step": "Paso-01 :",
+                            "title": "Descubrimiento y <br>Análisis",
+                            "desc": "Entendemos tus procesos, objetivos y retos operativos.",
+                            "li1": "Reunión inicial",
+                            "li2": "Levantamiento de requerimientos",
+                            "li3": "Análisis de mercado",
+                            "_id": "3abeae2"
+                        },
+                        {
+                            "step": "Paso-02 :",
+                            "title": "Arquitectura y <br>UX/UI",
+                            "desc": "Diseñamos prototipos claros y una arquitectura segura y escalable.",
+                            "li1": "Wireframes",
+                            "li2": "Diseño UI avanzado",
+                            "li3": "Ciclo de feedback",
+                            "_id": "90f9852"
+                        },
+                        {
+                            "step": "Paso-03 :",
+                            "title": "Desarrollo <br>Ágil",
+                            "desc": "Entregas iterativas semanales con código limpio y mantenible.",
+                            "li1": "Pruebas funcionales",
+                            "li2": "Corrección de errores",
+                            "li3": "Pruebas de aceptación",
+                            "_id": "07db824"
+                        },
+                        {
+                            "step": "Paso-04 :",
+                            "title": "Control de <br>Calidad (QA)",
+                            "desc": "Pruebas funcionales, de carga y de seguridad antes de producción.",
+                            "li1": "Despliegue en la nube",
+                            "li2": "Monitoreo 24/7",
+                            "li3": "Soporte continuo",
+                            "_id": "c3f5de5"
+                        },
+                        {
+                            "step": "Paso-05 :",
+                            "title": "Despliegue y <br>Soporte",
+                            "desc": "Puesta en marcha y acompañamiento continuo para que tu software crezca.",
+                            "li1": "Análisis de datos",
+                            "li2": "Optimización continua",
+                            "li3": "Nuevas funcionalidades",
+                            "_id": "1ae71fe"
+                        }
+                    ]
+                },
+                "elements": [],
+                "widgetType": "softro_process"
+            }
+        ],
+        "isInner": false
     },
-    "elements": [
-      {
-        "id": "e534788",
-        "elType": "widget",
-        "widgetType": "softro_clients",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "ae62ada",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Testimonials",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
-    },
-    "elements": [
-      {
-        "id": "661ae3c",
-        "elType": "widget",
-        "widgetType": "softro_testimonial",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "c80b3f2",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Case Studies",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
-    },
-    "elements": [
-      {
-        "id": "0dd7f30",
-        "elType": "widget",
-        "widgetType": "softro_case_study",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "c927f63",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Industries",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
-    },
-    "elements": [
-      {
-        "id": "2534efc",
-        "elType": "widget",
-        "widgetType": "softro_industries",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "827e84b",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "Blog & Stories",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "120",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "90",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "80",
-        "left": "0",
-        "isLinked": false
-      }
-    },
-    "elements": [
-      {
-        "id": "2929cbe",
-        "elType": "widget",
-        "widgetType": "softro_blog",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  },
-  {
-    "id": "0eb6d68",
-    "elType": "container",
-    "isInner": false,
-    "settings": {
-      "_title": "CTA",
-      "content_width": "full",
-      "padding": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": true
-      },
-      "margin": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_tablet": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": false
-      },
-      "margin_mobile": {
-        "unit": "px",
-        "top": "0",
-        "right": "0",
-        "bottom": "0",
-        "left": "0",
-        "isLinked": false
-      }
-    },
-    "elements": [
-      {
-        "id": "eaaf5ef",
-        "elType": "widget",
-        "widgetType": "softro_cta",
-        "settings": {},
-        "elements": []
-      }
-    ]
-  }
+    {
+        "id": "0eb6d68",
+        "elType": "container",
+        "settings": {
+            "_title": "CTA",
+            "content_width": "full",
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": true
+            },
+            "margin": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "margin_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            }
+        },
+        "elements": [
+            {
+                "id": "eaaf5ef",
+                "elType": "widget",
+                "settings": {
+                    "title": "¿Listo para Construir tu Próximo Software?",
+                    "desc": "Agenda una <span>asesoría gratuita de 30 minutos</span> con nuestro equipo de ingeniería en Lima para evaluar tu proyecto.",
+                    "btn_text": "Hablar por WhatsApp"
+                },
+                "elements": [],
+                "widgetType": "softro_cta"
+            }
+        ],
+        "isInner": false
+    }
 ]

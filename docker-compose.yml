@@ -88,17 +88,17 @@ services:
         HOME_ID=$$(wp post list --post_type=page --name=inicio --field=ID --allow-root)
         if [ -z "$$HOME_ID" ]; then
           HOME_ID=$$(wp post create --post_type=page --post_title="Inicio" --post_name="inicio" --post_status=publish --porcelain --allow-root)
+          wp option update blogname "Alesstec Software" --allow-root
+          wp option update blogdescription "Desarrollo de Software a Medida en Lima, Perú" --allow-root
+          wp option update show_on_front page --allow-root
+          wp option update page_on_front "$$HOME_ID" --allow-root
+          wp option update elementor_experiment-container active --allow-root
+          wp post meta update "$$HOME_ID" _elementor_edit_mode builder --allow-root
+          wp post meta update "$$HOME_ID" _elementor_template_type wp-page --allow-root
+          wp post meta update "$$HOME_ID" _elementor_version 4.4.2 --allow-root
+          wp post meta update "$$HOME_ID" _wp_page_template elementor_header_footer --allow-root
+          wp eval "update_post_meta((int)$$HOME_ID, '_elementor_data', wp_slash(file_get_contents('/var/www/html/wp-content/themes/softro-wp/elementor-home-data.json')));" --allow-root
         fi
-        wp option update blogname "Alesstec Software" --allow-root
-        wp option update blogdescription "Desarrollo de Software a Medida en Lima, Perú" --allow-root
-        wp option update show_on_front page --allow-root
-        wp option update page_on_front "$$HOME_ID" --allow-root
-        wp option update elementor_experiment-container active --allow-root
-        wp post meta update "$$HOME_ID" _elementor_edit_mode builder --allow-root
-        wp post meta update "$$HOME_ID" _elementor_template_type wp-page --allow-root
-        wp post meta update "$$HOME_ID" _elementor_version 4.4.2 --allow-root
-        wp post meta update "$$HOME_ID" _wp_page_template elementor_header_footer --allow-root
-        wp eval "update_post_meta((int)$$HOME_ID, '_elementor_data', wp_slash(file_get_contents('/var/www/html/wp-content/themes/softro-wp/elementor-home-data.json')));" --allow-root
         wp option update home "$$WP_URL" --allow-root
         wp option update siteurl "$$WP_URL" --allow-root
         wp elementor replace-urls "http://localhost:8090" "$$WP_URL" --allow-root || true
