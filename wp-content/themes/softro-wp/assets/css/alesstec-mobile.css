@@ -14,6 +14,48 @@
   overflow: hidden;
 }
 
+/* CTA Final (¿Listo para Construir tu Próximo Software?): azul medianoche profundo para contrastar con el footer #1534cc */
+.home2-footer-top-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #050d26 !important;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(21, 52, 204, 0.42) 0%, rgba(5, 13, 38, 0) 68%),
+    linear-gradient(180deg, #040a1f 0%, #07143b 60%, #0b1f5c 100%) !important;
+}
+
+.home2-footer-top-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 44px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home2-footer-top-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.home2-footer-top-section .footer-top-wrapper .footer-top-content h2 {
+  color: #ffffff;
+}
+
+.home2-footer-top-section .footer-top-wrapper .footer-top-content p {
+  color: rgba(225, 236, 255, 0.88);
+}
+
+.home2-footer-top-section .footer-top-wrapper .footer-top-content p span {
+  color: #fcc324;
+}
+
 html,
 body,
 #smooth-wrapper,

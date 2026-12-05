@@ -1205,8 +1205,12 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $images = (array) ($s['images'] ?? []);
+            $bg_url = $s['bg']['url'] ?? '';
+            $bg_style = ($bg_url && strpos($bg_url, 'footer-top-bg.webp') === false)
+                ? ' style="background-image: url(' . esc_url($bg_url) . ');"'
+                : '';
             ?>
-<div class="home2-footer-top-section"  style="background-image: url(<?php echo esc_url($s['bg']['url'] ?? ''); ?>);">
+<div class="home2-footer-top-section"<?php echo $bg_style; ?>>
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-xl-6 col-lg-8">
