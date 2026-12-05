@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Animación 3D — Alesstec</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+    }
+    .alesstec-hero-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .hud {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 10;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(10, 18, 48, 0.78);
+      border: 1px solid rgba(143, 184, 255, 0.3);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas class="alesstec-hero-3d-canvas" data-hero-3d="1"></canvas>
+    <div class="hud" id="hud">Inicializando...</div>
+  </div>
+  <script>
+    window.addEventListener('error', function (e) {
+      var hud = document.getElementById('hud');
+      if (hud) hud.textContent = 'Error JS: ' + (e.message || e);
+    });
+  </script>
+  <script src="/wp-content/themes/softro-wp/assets/js/alesstec-hero-cubes.js?v=25"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var hud = document.getElementById('hud');
+      var canvas = document.querySelector('.alesstec-hero-3d-canvas');
+      hud.textContent = 'Canvas 2D 3D | ' + canvas.width + 'x' + canvas.height + ' | Init: ' + (canvas.dataset.initialized || '0');
+    });
+  </script>
+</body>
+</html>

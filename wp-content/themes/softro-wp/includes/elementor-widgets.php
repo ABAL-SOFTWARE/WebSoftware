@@ -67,7 +67,16 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $wa = 'https://wa.me/51986713925?text=Hola,%20quisiera%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software.';
             $this->start_controls_section('content', ['label' => __('Contenido Hero', 'softro-wp')]);
             $this->add_control('title', ['label' => __('Título Principal', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Desarrollo de Software a Medida e Innovación Digital']);
-            $this->add_control('video_url', ['label' => __('URL del Video MP4', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/home2-banner-video.mp4']);
+            $this->add_control('bg_mode', [
+                'label'   => __('Fondo animado', 'softro-wp'),
+                'type'    => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'threejs' => __('Animación 3D por código (Three.js)', 'softro-wp'),
+                    'video'   => __('Video MP4', 'softro-wp'),
+                ],
+                'default' => 'threejs',
+            ]);
+            $this->add_control('video_url', ['label' => __('URL del Video MP4', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/home2-banner-video.mp4', 'condition' => ['bg_mode' => 'video']]);
             $this->add_control('video_hue', [
                 'label'   => __('Tono del Video (Hue °)', 'softro-wp'),
                 'type'    => \Elementor\Controls_Manager::SLIDER,
@@ -96,6 +105,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $svg = $this->btn_arrow_svg();
+            $bg_mode = !empty($s['bg_mode']) ? $s['bg_mode'] : 'threejs';
             $hue = isset($s['video_hue']['size']) ? (int)$s['video_hue']['size'] : 98;
             $sat = isset($s['video_saturate']['size']) ? (int)$s['video_saturate']['size'] : 170;
             $tint = !empty($s['video_tint_color']) ? $s['video_tint_color'] : 'rgba(21, 52, 204, 0.68)';
@@ -104,11 +114,16 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $wa_num = !empty($s['form_whatsapp']) ? preg_replace('/\D+/', '', $s['form_whatsapp']) : '51986713925';
             ?>
             <div class="home2-banner-section global-style">
-                <div class="video-area" style="position:relative;background:#000;">
+                <div class="video-area" style="position:absolute;inset:0;width:100%;height:100%;background:#000;">
+                    <?php if ($bg_mode === 'video'): ?>
                     <video autoplay loop="loop" muted playsinline preload="auto" style="filter: hue-rotate(<?php echo esc_attr($hue); ?>deg) saturate(<?php echo esc_attr($sat); ?>%);">
                         <source src="<?php echo esc_url(!empty($s['video_url']) ? $s['video_url'] : '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/home2-banner-video.mp4'); ?>" type="video/mp4">
                     </video>
                     <div class="alesstec-video-tint" style="position:absolute;inset:0;background:linear-gradient(135deg, <?php echo esc_attr($tint); ?>, rgba(14, 42, 168, 0.52));mix-blend-mode:color;pointer-events:none;"></div>
+                    <?php else: ?>
+                    <canvas class="alesstec-hero-3d-canvas" data-hero-3d="1" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+                    <div class="alesstec-video-tint" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, transparent 25%, rgba(6, 15, 58, 0.55) 100%);pointer-events:none;"></div>
+                    <?php endif; ?>
                 </div>
                 <div class="banner-wrapper-wrap">
                     <div class="banner-wrapper">
@@ -627,6 +642,20 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         public function get_name() { return 'softro_testimonial'; }
         public function get_title() { return __('Alesstec Testimonios', 'softro-wp'); }
         public function get_icon() { return 'eicon-testimonial-carousel'; }
+
+        protected function render_stars($rating) {
+            $rating = max(0, min(5, (float) $rating));
+            for ($star = 1; $star <= 5; $star++) {
+                if ($rating >= $star) {
+                    echo '<li><i class="bi bi-star-fill"></i></li>';
+                } elseif ($rating >= $star - 0.5) {
+                    echo '<li><i class="bi bi-star-half"></i></li>';
+                } else {
+                    echo '<li><i class="bi bi-star"></i></li>';
+                }
+            }
+        }
+
         protected function register_controls() {
             $this->start_controls_section('content', ['label' => __('Contenido', 'softro-wp')]);
             $this->add_control('subtitle', ['label' => 'Subtítulo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Testimonios']);
@@ -635,16 +664,53 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $rep->add_control('img', ['label' => 'Foto', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img.webp']]);
             $rep->add_control('logo_light', ['label' => 'Logo (modo claro)', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-myg.png']]);
             $rep->add_control('logo_dark', ['label' => 'Logo (modo oscuro)', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-myg.png']]);
+            $rep->add_control('rating', ['label' => 'Calificación (0 a 5)', 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 0, 'max' => 5, 'step' => 0.5, 'default' => 4.5]);
             $rep->add_control('quote', ['label' => 'Testimonio', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Alesstec desarrolló un sistema a medida que automatiza ventas e inventario, con reportes en tiempo real y alertas de stock mínimo.']);
             $rep->add_control('name', ['label' => 'Nombre', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'M&G Concesiones']);
             $rep->add_control('role', ['label' => 'Cargo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Software de Ventas e Inventario']);
-            $this->add_control('items', ['label' => __('Elementos', 'softro-wp'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'title_field' => '{{{ name }}}', 'default' => [['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img.webp'], 'logo_light' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-myg.png'], 'logo_dark' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-myg.png'], 'quote' => 'Alesstec desarrolló un sistema a medida que automatiza ventas e inventario, con reportes en tiempo real y alertas de stock mínimo.', 'name' => 'M&G Concesiones', 'role' => 'Software de Ventas e Inventario'], ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img2.webp'], 'logo_light' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png'], 'logo_dark' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png'], 'quote' => 'Su intervención fue eficiente y personalizada, y aseguró la continuidad operativa de nuestros sistemas críticos.', 'name' => 'GateGourmet', 'role' => 'Continuidad Operativa TI'], ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img3.webp'], 'logo_light' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png'], 'logo_dark' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png'], 'quote' => 'Nos entregaron equipos y software listos para uso inmediato, con redes estables para todas nuestras actividades.', 'name' => 'Hotel Costa del Sol', 'role' => 'Implementación Tecnológica']]]);
+            $this->add_control('items', ['label' => __('Elementos', 'softro-wp'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'title_field' => '{{{ name }}}', 'default' => [['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img.webp'], 'logo_light' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-myg.png'], 'logo_dark' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-myg.png'], 'rating' => 4.5, 'quote' => 'Alesstec desarrolló un sistema a medida que automatiza ventas e inventario, con reportes en tiempo real y alertas de stock mínimo.', 'name' => 'M&G Concesiones', 'role' => 'Software de Ventas e Inventario'], ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img2.webp'], 'logo_light' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png'], 'logo_dark' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-gategourmet.png'], 'rating' => 4.5, 'quote' => 'Su intervención fue eficiente y personalizada, y aseguró la continuidad operativa de nuestros sistemas críticos.', 'name' => 'GateGourmet', 'role' => 'Continuidad Operativa TI'], ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/testimonial-img3.webp'], 'logo_light' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png'], 'logo_dark' => ['url' => '/wp-content/themes/softro-wp/assets/alesstec/client-costadelsol.png'], 'rating' => 4.5, 'quote' => 'Nos entregaron equipos y software listos para uso inmediato, con redes estables para todas nuestras actividades.', 'name' => 'Hotel Costa del Sol', 'role' => 'Implementación Tecnológica']]]);
             $this->end_controls_section();
+
+            $this->start_controls_section('reviews_section', ['label' => __('Plataformas de Reseñas', 'softro-wp')]);
+            $this->add_control('show_reviews', [
+                'label'        => __('Mostrar reseñas en cabecera', 'softro-wp'),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => __('Sí', 'softro-wp'),
+                'label_off'    => __('No', 'softro-wp'),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]);
+            $rev = new \Elementor\Repeater();
+              $rev->add_control('logo_light', ['label' => 'Logo (modo claro)', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo.svg']]);
+            $rev->add_control('logo_dark', ['label' => 'Logo (modo oscuro, opcional)', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '']]);
+            $rev->add_control('rating', ['label' => 'Calificación (0 a 5)', 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 0, 'max' => 5, 'step' => 0.5, 'default' => 5]);
+            $rev->add_control('reviews_text', ['label' => 'Texto de cantidad', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '(20 Reviews)']);
+            $rev->add_control('style_variant', [
+                'label'   => 'Estilo de calificación',
+                'type'    => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    ''        => 'Estándar',
+                    'style-2' => 'Estilo 2',
+                ],
+                'default' => '',
+            ]);
+            $this->add_control('reviews', [
+                'label'       => __('Plataformas', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::REPEATER,
+                'fields'      => $rev->get_controls(),
+                'title_field' => '{{{ label }}} {{{ reviews_text }}}',
+                'condition'   => ['show_reviews' => 'yes'],
+                
+            ]);
+            $this->end_controls_section();
+
             $this->add_style_controls('h1, h2, h3, h4', 'p');
         }
         protected function render() {
             $s = $this->get_settings_for_display();
             $items = (array) ($s['items'] ?? []);
+            $show_reviews = ($s['show_reviews'] ?? 'yes') === 'yes';
+            $reviews = (array) ($s['reviews'] ?? []);
             ?>
 <div class="home2-testimonial-section">
             <div class="container">
@@ -652,54 +718,48 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                     <div class="col-lg-12 mb-60">
                         <div class="section-title three">
                             <div class="left-content">
-                                                                    <span><?php echo esc_html($s['subtitle']); ?></span>
-                                                                                                    <h2 class="text-anim"><?php echo esc_html($s['title']); ?></h2>
-                                                            </div>
+                                <span><?php echo esc_html($s['subtitle'] ?? ''); ?></span>
+                                <h2 class="text-anim"><?php echo esc_html($s['title'] ?? ''); ?></h2>
+                            </div>
+                            <?php if ($show_reviews && !empty($reviews)): ?>
                             <div class="right-content">
-                                        <ul class="review-area">
-                            <li>
-                    <a href="https://clutch.co/" class="rating-area" >
-                        <div class="review">
-                                                            <span>Review on</span>
-                                                                                        <img decoding="async" class="light-logo" src="/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo.svg" alt="image">
-                                                                                        <img decoding="async" class="dark-logo" src="/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo-dark.svg" alt="image">
-                                                    </div>
-                        <div class="rating">
-                                    <ul class="star">
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-            
-            
-                    </ul>
-                                                                <span>(20 Reviews)</span>
-                                                    </div>
-                    </a>
-                </li>
-                            <li>
-                    <a href="#" class="rating-area" >
-                        <div class="review">
-                                                            <span>Review on</span>
-                                                                                        <img decoding="async"  src="/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/vector/google-logo.svg" alt="image">
-                                                                                </div>
-                        <div class="rating style-2">
-                                    <ul class="star">
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-            
-            
-                    </ul>
-                                                                <span>(20 Reviews)</span>
-                                                    </div>
-                    </a>
-                </li>
-                    </ul>
-                                </div>
+                                <ul class="review-area">
+                                    <?php foreach ($reviews as $rev):
+                                        $rev_url = $rev['url']['url'] ?? '#';
+                                        $rev_target = !empty($rev['url']['is_external']) ? ' target="_blank"' : '';
+                                        $rev_rel = !empty($rev['url']['nofollow']) ? ' rel="nofollow"' : '';
+                                        $rev_light = $rev['logo_light']['url'] ?? '';
+                                        $rev_dark = $rev['logo_dark']['url'] ?? '';
+                                        $rev_style = !empty($rev['style_variant']) ? ' ' . esc_attr($rev['style_variant']) : '';
+                                        $rev_rating = isset($rev['rating']) && $rev['rating'] !== '' ? (float) $rev['rating'] : 5;
+                                    ?>
+                                    <li>
+                                        <a href="<?php echo esc_url($rev_url); ?>" class="rating-area"<?php echo $rev_target . $rev_rel; ?>>
+                                            <div class="review">
+                                                <?php if (!empty($rev['label'])): ?>
+                                                    <span><?php echo esc_html($rev['label']); ?></span>
+                                                <?php endif; ?>
+                                                <?php if ($rev_light && $rev_dark): ?>
+                                                    <img decoding="async" class="light-logo" src="<?php echo esc_url($rev_light); ?>" alt="<?php echo esc_attr($rev['label'] ?? 'Review'); ?>">
+                                                    <img decoding="async" class="dark-logo" src="<?php echo esc_url($rev_dark); ?>" alt="<?php echo esc_attr($rev['label'] ?? 'Review'); ?>">
+                                                <?php elseif ($rev_light): ?>
+                                                    <img decoding="async" src="<?php echo esc_url($rev_light); ?>" alt="<?php echo esc_attr($rev['label'] ?? 'Review'); ?>">
+                                                <?php endif; ?>
+                                            </div>
+                                            <div class="rating<?php echo $rev_style; ?>">
+                                                <ul class="star">
+                                                    <?php $this->render_stars($rev_rating); ?>
+                                                </ul>
+                                                <?php if (!empty($rev['reviews_text'])): ?>
+                                                    <span><?php echo esc_html($rev['reviews_text']); ?></span>
+                                                <?php endif; ?>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -707,40 +767,38 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                     <div class="testimonial-slider-area">
                         <div class="swiper home2-testimonial-slider">
                             <div class="swiper-wrapper">
-                                                                    <?php foreach ($items as $i => $item): ?><div class="swiper-slide">
+                                <?php foreach ($items as $i => $item):
+                                    $item_rating = isset($item['rating']) && $item['rating'] !== '' ? (float) $item['rating'] : 4.5;
+                                    $item_name = $item['name'] ?? '';
+                                ?><div class="swiper-slide">
                                         <div class="testimonial-card2">
                                             <div class="row gy-4">
                                                 <div class="col-lg-4 col-md-7">
                                                     <div class="testimonial-img-wrap">
                                                         <div class="testimonial-img">
-                                                                    <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="image">
+                                                            <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>">
                                                             <div class="shape-area">
-                                                                <span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span>                                                            </div>
+                                                                <span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <div class="testimonial-content-wrap">
                                                         <div class="company-logo">
-                                                                                                                                                                                        <img decoding="async" class="light" src="<?php echo esc_url($item['logo_light']['url'] ?? ''); ?>" alt="image">
-                                                                                                                                                                                        <img decoding="async" src="<?php echo esc_url($item['logo_dark']['url'] ?? ''); ?>" alt="image" class="dark">
-                                                                                                                    </div>
+                                                            <img decoding="async" class="light" src="<?php echo esc_url($item['logo_light']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>">
+                                                            <img decoding="async" src="<?php echo esc_url($item['logo_dark']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>" class="dark">
+                                                        </div>
                                                         <div class="testimonial-content">
-                                                                    <ul class="rating-area">
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-            
-                            <li><i class="bi bi-star-half"></i></li>
-            
-                    </ul>
-                                                                                                                                <p><?php echo esc_html($item['quote']); ?></p>
-                                                                                                                    </div>
+                                                            <ul class="rating-area">
+                                                                <?php $this->render_stars($item_rating); ?>
+                                                            </ul>
+                                                            <p><?php echo esc_html($item['quote'] ?? ''); ?></p>
+                                                        </div>
                                                         <div class="author-area">
-                                                                                                                            <h3><?php echo esc_html($item['name']); ?></h3>
-                                                                                                                                                                                        <span><?php echo esc_html($item['role']); ?></span>
-                                                                                                                    </div>
+                                                            <h3><?php echo esc_html($item_name); ?></h3>
+                                                            <span><?php echo esc_html($item['role'] ?? ''); ?></span>
+                                                        </div>
                                                                 <svg class="quote" width="90" height="66" viewBox="0 0 90 66" xmlns="http://www.w3.org/2000/svg">
             <path d="M2.14042 65.4859L2.13985 65.486C0.465777 65.6958 -0.145829 63.4059 1.3666 62.74L1.36702 62.7398C10.6535 58.6405 15.5326 53.3624 16.1668 47.9767L16.1669 47.9766C16.6365 43.9852 14.4641 40.3342 11.5096 39.6286L11.5095 39.6286C8.26933 38.8558 5.52035 36.4554 3.57183 33.1359C1.62485 29.819 0.502964 25.6234 0.502964 21.3522C0.502964 15.8231 2.71671 10.5197 6.65849 6.60885C10.6004 2.69787 15.9476 0.5 21.524 0.5C27.6271 0.5 32.8687 2.99571 36.5916 7.3391C40.3187 11.6874 42.5449 17.9146 42.545 25.3967C42.4673 47.107 26.0325 62.5195 2.14042 65.4859ZM49.0954 65.4859L49.0948 65.486C47.4208 65.6958 46.8091 63.4059 48.3216 62.74L48.322 62.7398C57.6084 58.6405 62.4875 53.3624 63.1218 47.9767L63.1218 47.9766C63.5915 43.9852 61.4191 40.3342 58.4646 39.6286L58.4644 39.6286C55.2243 38.8558 52.4753 36.4554 50.5268 33.1359C48.5798 29.819 47.4579 25.6234 47.4579 21.3522C47.4579 15.8231 49.6717 10.5197 53.6135 6.60885C57.5554 2.69787 62.9026 0.5 68.479 0.5C74.5821 0.5 79.8236 2.99571 83.5466 7.3391C87.2735 11.6872 89.4996 17.914 89.5 25.3957C89.4229 47.1065 72.9879 62.5194 49.0954 65.4859Z" />
         </svg>
@@ -1123,12 +1181,30 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $this->add_control('desc', ['label' => 'Descripción (HTML)', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Agenda una <span>asesoría gratuita de 30 minutos</span> con nuestro equipo de ingeniería en Lima para evaluar tu proyecto.']);
             $this->add_control('btn_url', ['label' => 'Enlace botón', 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => 'https://wa.me/51986713925?text=Hola,%20quisiera%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software.']]);
             $this->add_control('btn_text', ['label' => 'Texto botón', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Hablar por WhatsApp']);
+            $rep = new \Elementor\Repeater();
+            $rep->add_control('img', ['label' => 'Imagen', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img.webp']]);
+            $rep->add_control('alt', ['label' => 'Texto alternativo (alt)', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'image']);
+            $this->add_control('images', [
+                'label'       => __('Imágenes decorativas', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::REPEATER,
+                'fields'      => $rep->get_controls(),
+                'title_field' => '{{{ alt }}}',
+                'default'     => [
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img.webp'], 'alt' => 'Imagen 1'],
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-2.webp'], 'alt' => 'Imagen 2'],
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-3.webp'], 'alt' => 'Imagen 3'],
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-4.webp'], 'alt' => 'Imagen 4'],
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-5.webp'], 'alt' => 'Imagen 5'],
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-6.webp'], 'alt' => 'Imagen 6'],
+                    ['img' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-7.webp'], 'alt' => 'Imagen 7'],
+                ],
+            ]);
             $this->end_controls_section();
             $this->add_style_controls('h1, h2, h3, h4', 'p');
         }
         protected function render() {
             $s = $this->get_settings_for_display();
-            $items = (array) ($s['items'] ?? []);
+            $images = (array) ($s['images'] ?? []);
             ?>
 <div class="home2-footer-top-section"  style="background-image: url(<?php echo esc_url($s['bg']['url'] ?? ''); ?>);">
             <div class="container">
@@ -1155,15 +1231,18 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         </a>
                                 </div>
 
-                                                            <ul class="img-list">
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img.webp" alt="image"></li>
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-2.webp" alt="image"></li>
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-3.webp" alt="image"></li>
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-4.webp" alt="image"></li>
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-5.webp" alt="image"></li>
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-6.webp" alt="image"></li>
-                                                                            <li><img decoding="async" src="/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-img-7.webp" alt="image"></li>
-                                                                    </ul>
+                            <?php if (!empty($images)): ?>
+                            <ul class="img-list">
+                                <?php foreach ($images as $img_item):
+                                    $img_url = $img_item['img']['url'] ?? '';
+                                    if (!$img_url) {
+                                        continue;
+                                    }
+                                ?>
+                                <li><img decoding="async" src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($img_item['alt'] ?? 'image'); ?>"></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <?php endif; ?>
                                                     </div>
                     </div>
                 </div>

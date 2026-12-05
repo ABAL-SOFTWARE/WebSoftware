@@ -1,139 +1,87 @@
-<div id="magic-cursor">
-		<div id="ball"></div>
-	</div>
-
-			<div class="tt-style-switch index-dark">
-			<i class="bi bi-brightness-low-fill"></i>
-		</div>
-	
-	
-	<div id="app">
-		<div id="scroll-percentage">
-    <span id="scroll-percentage-value">0%</span>
-
-    <svg class="arrow" width="22" height="25" viewBox="0 0 24 23" xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true">
-        <path
-            d="M0.556131 11.4439L11.8139 0.186067L13.9214 2.29352L13.9422 20.6852L9.70638 20.7061L9.76793 8.22168L3.6064 14.4941L0.556131 11.4439Z" />
-        <path d="M23.1276 11.4999L16.0288 4.40105L15.9991 10.4203L20.1031 14.5243L23.1276 11.4999Z" />
-    </svg>
-</div>		<div data-elementor-type="wp-post" data-elementor-id="9" class="elementor elementor-9">
-				<div class="elementor-element elementor-element-34f5a33 e-con-full e-flex e-con e-parent" data-id="34f5a33" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-1244610 elementor-widget elementor-widget-softro_headers" data-id="1244610" data-element_type="widget" data-e-type="widget" data-widget_type="softro_headers.default">
-				<div class="elementor-widget-container">
-					        
-        <div class="right-sidebar-menu">
-            <div class="right-sidebar-menu-wrap">
-                <div class="right-sidebar-close-btn">
-                    <i class="bi bi-x"></i>
-                </div>
-                <div class="sidebar-content-wrap">
-                    <div class="sidebar-logo-wrap">
-                        <a href="/"><img class="logo-dark" alt="Alesstec WP" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/uploads/2026/03/header-logo.svg"></a>
-                        <a href="/"><img class="logo-light" alt="Alesstec WP" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/uploads/2026/03/white-logo.svg"></a>
-                    </div>
-                    <div class="title-area">
-                        <p>We develop innovative digital solutions that enhance Software Development, Cloud &amp; DevOps etc.</p>
-                    </div>
-                    <div class="contact-and-social-area">
-                        <div class="contact-area-wrap">
-                            <div class="arrow">
-                                <svg width="6" height="355" viewBox="0 0 6 355" xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M3.38672 5L5.77347 0H-3.26633e-05L2.38672 5H3.38672ZM2.88672 355L5.77347 350H-3.26633e-05L2.88672 355ZM2.88672 4.5H2.38672V151H2.88672H3.38672V4.5H2.88672ZM2.88672 151H2.38672V350.5H2.88672H3.38672V151H2.88672Z" />
-                                </svg>
-                            </div>
-                            <ul class="contact-area">
-                                                                                                        <li>
-                                                                                    <h6>Send Us Mail</h6>
-                                                                                <div class="single-contact">
-                                            <div class="icon">
-                                                                                                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M21.7969 3.32227H2.20312C1.61902 3.32292 1.05903 3.55525 0.646007 3.96827C0.232983 4.3813 0.000657558 4.94129 0 5.52539L0 18.4742C0.000657558 19.0583 0.232983 19.6183 0.646007 20.0314C1.05903 20.4444 1.61902 20.6767 2.20312 20.6774H21.7969C22.381 20.6767 22.941 20.4444 23.354 20.0314C23.767 19.6183 23.9993 19.0583 24 18.4742V5.52539C23.9993 4.94129 23.767 4.3813 23.354 3.96827C22.941 3.55525 22.381 3.32292 21.7969 3.32227ZM15.8424 11.9998L22.7733 5.06892C22.8404 5.21173 22.8751 5.3676 22.875 5.52539V18.4742C22.8751 18.632 22.8404 18.7879 22.7733 18.9307L15.8424 11.9998ZM21.7969 4.44727H21.8038L12 14.2512L2.19623 4.44745H2.20312L21.7969 4.44727ZM1.22672 18.9307C1.15962 18.7879 1.12489 18.632 1.125 18.4742V5.52539C1.12488 5.3676 1.15961 5.21173 1.22672 5.06892L8.15761 11.9998L1.22672 18.9307ZM2.20312 19.5524C2.20083 19.5524 2.19844 19.5524 2.19619 19.5524L8.95312 12.7953L11.6023 15.4445C11.7078 15.5499 11.8509 15.6092 12 15.6092C12.1492 15.6092 12.2923 15.5499 12.3978 15.4445L15.0469 12.7953L21.8038 19.5522C21.8015 19.5522 21.7991 19.5522 21.7969 19.5522L2.20312 19.5524Z"></path>
-                                                    </svg>
-                                                                                            </div>
-                                            <div class="content">
-                                                <span>Send Us Mail</span>
-                                                <h6><a href="mailto:hola@alesstec.com">hola@alesstec.com</a></h6>
-                                            </div>
-                                        </div>
-                                    </li>
-                                                                                                        <li>
-                                                                                    <h6>Call Us</h6>
-                                                                                <div class="single-contact">
-                                            <div class="icon">
-                                                                                                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M9.5393 8.35927C9.68128 8.21729 9.82326 8.07058 9.96997 7.92386C10.4764 7.41747 10.7461 6.83062 10.7461 6.23431C10.7461 5.638 10.4764 5.05588 9.96997 4.54475L8.57857 3.15335C8.41766 2.99244 8.26148 2.83153 8.10531 2.67062C7.79295 2.35354 7.47586 2.02698 7.15878 1.72883C6.68078 1.25083 6.11286 1 5.51655 1C4.92023 1 4.34758 1.25083 3.85066 1.72883L2.09484 3.47991C1.46067 4.11408 1.10099 4.89024 1.02053 5.78471C0.930613 6.90161 1.13412 8.09424 1.66891 9.52823C2.48765 11.7478 3.72287 13.8065 5.55441 16.012C7.77875 18.6717 10.4574 20.7683 13.5147 22.2449C14.679 22.7986 16.236 23.447 17.9681 23.5605C18.077 23.5653 18.1811 23.57 18.2852 23.57C19.4495 23.57 20.3865 23.1677 21.1485 22.3395C21.1532 22.3348 21.1627 22.3253 21.1674 22.3158C21.4372 21.9893 21.7448 21.6959 22.0666 21.3835C22.2843 21.1705 22.5115 20.9528 22.7245 20.7257C23.723 19.6845 23.723 18.3641 22.715 17.356L19.9085 14.5496C19.4305 14.0526 18.8579 13.7876 18.2568 13.7876C17.6558 13.7876 17.0831 14.0479 16.5909 14.5401L14.9251 16.2155C14.7736 16.1255 14.6174 16.0498 14.466 15.9741C14.2814 15.8794 14.1063 15.7943 13.9501 15.6949C12.4262 14.7294 11.0443 13.4658 9.72387 11.8425C9.05657 11.0001 8.6117 10.2902 8.29935 9.56609C8.73475 9.17328 9.14649 8.75681 9.5393 8.35927ZM7.42381 8.79467C7.41434 8.80414 7.40961 8.80887 7.40014 8.81834C7.01207 9.20641 7.06886 9.58029 7.16351 9.86425C7.16824 9.87845 7.17298 9.88791 7.17771 9.90211C7.53739 10.7682 8.03905 11.5869 8.8152 12.5713C10.2208 14.2987 11.6927 15.6428 13.3207 16.6745C13.5242 16.8023 13.7372 16.9112 13.9407 17.0105C14.1252 17.1052 14.3003 17.1904 14.4565 17.2898C14.4755 17.2992 14.4896 17.3087 14.5086 17.3182C14.6648 17.3986 14.8115 17.4365 14.9629 17.4365C15.3415 17.4365 15.5829 17.1951 15.6633 17.1147L17.4097 15.3683C17.6795 15.0986 17.9729 14.9566 18.2568 14.9566C18.6118 14.9566 18.8957 15.1743 19.0803 15.3683L21.8962 18.1842C22.4547 18.7427 22.45 19.3437 21.882 19.9353C21.6833 20.1436 21.4798 20.3423 21.2573 20.5553C20.9308 20.8724 20.59 21.1989 20.2824 21.5681C19.7476 22.1455 19.1087 22.4152 18.2805 22.4152C18.2 22.4152 18.1149 22.4105 18.0344 22.4058C16.501 22.3064 15.0765 21.7101 14.0117 21.1989C11.1058 19.7933 8.55964 17.7962 6.43941 15.2689C4.6978 13.1724 3.5241 11.2178 2.75268 9.12596C2.27942 7.85287 2.09484 6.82116 2.17057 5.88409C2.22263 5.26412 2.46399 4.74353 2.90886 4.30339L4.64574 2.56651C4.9155 2.30621 5.21366 2.16896 5.50235 2.16896C5.78631 2.16896 6.07027 2.30148 6.34003 2.57124C6.65238 2.86466 6.95054 3.16755 7.2629 3.48937C7.42381 3.65028 7.58472 3.81593 7.74563 3.98157L9.13702 5.37297C9.42572 5.66166 9.57243 5.95508 9.57243 6.23904C9.57243 6.523 9.42572 6.81642 9.13702 7.10512C8.99031 7.25183 8.84833 7.39854 8.70162 7.54525C8.28042 7.98066 7.87341 8.39713 7.42381 8.79467Z"></path>
-                                                        <path d="M14.297 10.2723C14.3843 10.3596 14.4971 10.4032 14.6135 10.4032C14.7299 10.4032 14.8427 10.3596 14.93 10.2723L20.7944 4.40419V7.87482C20.7944 8.12221 20.9945 8.32229 21.2419 8.32229C21.4893 8.32229 21.6894 8.12221 21.6894 7.87482V3.32735C21.6894 3.07997 21.4893 2.87988 21.2419 2.87988H16.6944C16.447 2.87988 16.2469 3.07997 16.2469 3.32735C16.2469 3.57474 16.447 3.77482 16.6944 3.77482H20.165L14.297 9.64288C14.1224 9.8175 14.1224 10.1013 14.297 10.2723Z"></path>
-                                                    </svg>
-                                                                                            </div>
-                                            <div class="content">
-                                                <span>Call 24/7 Hours</span>
-                                                <h6><a href="tel:29658718617">2-965-871-8617</a></h6>
-                                            </div>
-                                        </div>
-                                    </li>
-                                                                                                        <li>
-                                                                                    <h6>Visit Office</h6>
-                                                                                <div class="single-contact">
-                                            <div class="icon">
-                                                                                                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <g>
-                                                            <path d="M12.0042 22.3975C11.832 22.3975 11.6717 22.31 11.5786 22.1652L5.26323 12.3531C4.10435 10.5525 3.71588 8.40839 4.16965 6.31574C4.6233 4.22303 5.86484 2.43231 7.66545 1.27338C11.3825 -1.119 16.3528 -0.0413463 18.7453 3.67565C20.4388 6.30674 20.439 9.71264 18.7458 12.3525C18.7456 12.3527 18.7455 12.3529 18.7453 12.3531L12.4299 22.1652C12.3368 22.31 12.1764 22.3975 12.0042 22.3975ZM11.9931 1.01218C10.6953 1.01218 9.3834 1.37164 8.2133 2.12476C6.64008 3.13727 5.55538 4.70187 5.15898 6.53026C4.76258 8.35865 5.10194 10.232 6.11451 11.8052L12.0042 20.9559L17.8935 11.8059C19.3735 9.4987 19.3736 6.52243 17.8939 4.22361C16.5568 2.14609 14.2975 1.01218 11.9931 1.01218Z"></path>
-                                                            <path d="M12.003 24.0002C8.37708 24.0002 4.47461 23.1869 4.47461 21.4013C4.47461 19.8335 7.50602 19.0609 10.3431 18.8605C10.5275 18.8481 10.7043 18.936 10.8044 19.0915L12.0044 20.9559L13.2042 19.0917C13.3043 18.9361 13.4811 18.8481 13.6657 18.8607C16.5014 19.0612 19.5315 19.8339 19.5315 21.4013C19.5314 23.1869 15.6289 24.0002 12.003 24.0002ZM10.1166 19.8935C7.03384 20.1554 5.48702 20.9898 5.48702 21.4013C5.48702 21.5374 5.79156 21.9815 7.18211 22.3959C8.46286 22.7776 10.1749 22.9877 12.003 22.9877C13.831 22.9877 15.5431 22.7776 16.8238 22.3959C18.2144 21.9815 18.5189 21.5375 18.5189 21.4013C18.5189 20.99 16.9727 20.1559 13.8919 19.8938L12.43 22.1652C12.3368 22.31 12.1765 22.3975 12.0043 22.3975C11.8321 22.3975 11.6718 22.31 11.5787 22.1652L10.1166 19.8935Z"></path>
-                                                            <path d="M12.003 10.9966C10.2359 10.9966 8.79834 9.55898 8.79834 7.79192C8.79834 6.02486 10.236 4.58716 12.003 4.58716C13.7701 4.58716 15.2078 6.02481 15.2078 7.79192C15.2078 9.55903 13.7701 10.9966 12.003 10.9966ZM12.003 5.59957C10.7942 5.59957 9.81075 6.58308 9.81075 7.79192C9.81075 9.00076 10.7942 9.98422 12.003 9.98422C13.2119 9.98422 14.1953 9.00076 14.1953 7.79192C14.1953 6.58308 13.2118 5.59957 12.003 5.59957Z"></path>
-                                                        </g>
-                                                    </svg>
-                                                                                            </div>
-                                            <div class="content">
-                                                <span>Contact Title</span>
-                                                <h6><a href="#">1234 Innovation Drive, Suite 500 San Francisco, CA 94107 United States</a></h6>
-                                            </div>
-                                        </div>
-                                    </li>
-                                                            </ul>
-                        </div>
-                        <div class="social-area-wrap">
-                            <div class="arrow">
-                                <svg width="6" height="66" viewBox="0 0 6 66" xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M3.38672 5L5.77347 0H-3.26633e-05L2.38672 5H3.38672ZM2.88672 66L5.77347 61H-3.26633e-05L2.88672 66ZM2.88672 4.5H2.38672V28.0732H2.88672H3.38672V4.5H2.88672ZM2.88672 28.0732H2.38672V61.5H2.88672H3.38672V28.0732H2.88672Z" />
-                                </svg>
-                            </div>
-                            <div class="social-area">
-                                                                    <h6>Follow Us</h6>
-                                                                <ul class="social-list">
-                                                                                                                    <li>
-                                            <a  href="https://www.facebook.com/profile.php?id=61572458327042">
-                                                <svg aria-hidden="true" class="e-font-icon-svg e-fab-facebook-f" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path></svg>                                            </a>
-                                        </li>
-                                                                                                                    <li>
-                                            <a  href="https://x.com/">
-                                                <svg aria-hidden="true" class="e-font-icon-svg e-fab-twitter" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path></svg>                                            </a>
-                                        </li>
-                                                                                                                    <li>
-                                            <a  href="https://www.linkedin.com/company/alesstec/">
-                                                <svg aria-hidden="true" class="e-font-icon-svg e-fab-linkedin-in" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>                                            </a>
-                                        </li>
-                                                                                                                    <li>
-                                            <a  href="https://www.instagram.com/aless.tec/">
-                                                <svg aria-hidden="true" class="e-font-icon-svg e-fab-instagram" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>                                            </a>
-                                        </li>
-                                                                    </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<?php
+/**
+ * Preview Header heredado de https://alesstec.com/soporte-ti/
+ * (Se sobrescribe automáticamente si Elementor Theme Builder define ubicación 'header').
+ */
+if (!defined('ABSPATH')) {
+    exit;
+}
+?>
+<header id="rs-header" class="alesstec-soporte-header">
+    <div class="alesstec-header-inner">
+        <div class="alesstec-header-logo">
+            <a href="https://alesstec.com/">
+                <img src="https://alesstec.com/wp-content/uploads/2026/04/Logo-web-blanco-1024x531.png" alt="Alesstec" width="640" height="332">
+            </a>
         </div>
-        
-        
 
-    				</div>
-				</div>
-				</div>
-				</div>
-		
-		
-		<div id="smooth-wrapper">
-			<div id="smooth-content">		
+        <nav class="alesstec-header-nav" aria-label="Menu">
+            <ul class="alesstec-nav-list">
+                <li><a href="https://alesstec.com/">Home</a></li>
+                <li class="has-children">
+                    <a href="#">Servicios <i class="fas fa-caret-down" aria-hidden="true"></i></a>
+                    <ul class="alesstec-sub-menu">
+                        <li><a href="https://alesstec.com/soluciones-de-videovigilancia/">Soluciones de Videovigilancia</a></li>
+                        <li><a href="https://alesstec.com/soporte-ti/">Soporte TI</a></li>
+                        <li><a href="https://alesstec.com/marketing-creativo-digital/">Marketing Creativo Digital</a></li>
+                    </ul>
+                </li>
+                <li><a href="https://alesstec.com/#contact">Contacto</a></li>
+            </ul>
+
+            <button type="button" class="alesstec-mobile-toggle" aria-label="Alternar menú" aria-expanded="false">
+                <span></span>
+            </button>
+        </nav>
+
+        <div class="alesstec-header-cta">
+            <a class="alesstec-cta-btn" href="https://wa.me/51986713925" target="_blank" rel="noopener">Cotiza aquí</a>
+        </div>
+    </div>
+
+    <nav class="alesstec-mobile-drawer" aria-label="Menú móvil" aria-hidden="true">
+        <ul>
+            <li><a href="https://alesstec.com/">Home</a></li>
+            <li>
+                <a href="#">Servicios</a>
+                <ul>
+                    <li><a href="https://alesstec.com/soluciones-de-videovigilancia/">Soluciones de Videovigilancia</a></li>
+                    <li><a href="https://alesstec.com/soporte-ti/">Soporte TI</a></li>
+                    <li><a href="https://alesstec.com/marketing-creativo-digital/">Marketing Creativo Digital</a></li>
+                </ul>
+            </li>
+            <li><a href="https://alesstec.com/#contact">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+<script>
+(function () {
+    var header = document.getElementById('rs-header');
+    if (!header) return;
+    function onScroll() {
+        header.classList.toggle('is-sticky', window.scrollY >= 10);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var toggle = header.querySelector('.alesstec-mobile-toggle');
+    var drawer = header.querySelector('.alesstec-mobile-drawer');
+    if (toggle && drawer) {
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = drawer.classList.toggle('is-open');
+            toggle.classList.toggle('is-active', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        });
+        document.addEventListener('click', function (e) {
+            if (!header.contains(e.target) && drawer.classList.contains('is-open')) {
+                drawer.classList.remove('is-open');
+                toggle.classList.remove('is-active');
+                toggle.setAttribute('aria-expanded', 'false');
+                drawer.setAttribute('aria-hidden', 'true');
+            }
+        });
+    }
+})();
+</script>

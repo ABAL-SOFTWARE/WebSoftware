@@ -460,25 +460,7 @@
                                         </svg>
                                     </span>
                                 </a>
-                                <a href="https://clutch.co/" target="_self" rel="" class="rating-area global">
-                                    <div class="review">
-                                        <span>Review on</span>
-                                        <img decoding="async" class="dark-logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo.svg"
-                                            alt="image">
-                                        <img decoding="async" class="light-logo"
-                                            src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo-dark.svg" alt="image">
-                                    </div>
-                                    <div class="rating">
-                                        <ul class="star">
-                                                                                            <li><i class="bi bi-star-fill"></i></li>
-                                                                                            <li><i class="bi bi-star-fill"></i></li>
-                                                                                            <li><i class="bi bi-star-fill"></i></li>
-                                                                                            <li><i class="bi bi-star-fill"></i></li>
-                                                                                            <li><i class="bi bi-star-fill"></i></li>
-                                                                                    </ul>
-                                        <span>(20 Reviews)</span>
-                                    </div>
-                                </a>
+                                
                             </div>
                         </div>
                         <div class="right-content">
@@ -1236,45 +1218,10 @@
                             <div class="right-content">
                                         <ul class="review-area">
                             <li>
-                    <a href="https://clutch.co/" class="rating-area" >
-                        <div class="review">
-                                                            <span>Review on</span>
-                                                                                        <img decoding="async" class="light-logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo.svg" alt="image">
-                                                                                        <img decoding="async" class="dark-logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/themes/softro/assets/image/start-up/vector/clutchco-logo-dark.svg" alt="image">
-                                                    </div>
-                        <div class="rating">
-                                    <ul class="star">
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-            
-            
-                    </ul>
-                                                                <span>(20 Reviews)</span>
-                                                    </div>
-                    </a>
+                    
                 </li>
                             <li>
-                    <a href="#" class="rating-area" >
-                        <div class="review">
-                                                            <span>Review on</span>
-                                                                                        <img decoding="async"  src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/uploads/themes/softro/assets/image/start-up/vector/google-logo.svg" alt="image">
-                                                                                </div>
-                        <div class="rating style-2">
-                                    <ul class="star">
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-                            <li><i class="bi bi-star-fill"></i></li>
-            
-            
-                    </ul>
-                                                                <span>(20 Reviews)</span>
-                                                    </div>
-                    </a>
+                    
                 </li>
                     </ul>
                                 </div>

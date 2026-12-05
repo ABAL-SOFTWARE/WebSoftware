@@ -29,7 +29,7 @@ add_filter('body_class', function ($classes) {
 
 function softro_enqueue_assets() {
     $uri = get_template_directory_uri();
-    $ver = '1.0.1';
+    $ver = (string) filemtime(get_template_directory() . '/assets/css/alesstec-mobile.css');
 
     wp_enqueue_style(
         'softro-google-fonts',
@@ -37,18 +37,22 @@ function softro_enqueue_assets() {
         [],
         null
     );
-    wp_enqueue_style(
-        'softro-roboto-fonts',
-        'https://fonts.googleapis.com/css?family=Roboto:100,200,300,400,500,600,700,800,900|Roboto+Slab:100,200,300,400,500,600,700,800,900&display=swap',
-        [],
-        null
-    );
     wp_enqueue_style('softro-fa', 'https://use.fontawesome.com/releases/v5.13.0/css/all.css', [], '5.13.0');
     wp_enqueue_style('softro-fa-shims', 'https://use.fontawesome.com/releases/v5.13.0/css/v4-shims.css', ['softro-fa'], '5.13.0');
 
     wp_enqueue_style('softro-bundle', $uri . '/assets/css/softro-bundle.css', [], $ver);
-    wp_enqueue_style('softro-inline', $uri . '/assets/css/softro-inline.css', ['softro-bundle'], $ver);
-    wp_enqueue_style('alesstec-mobile', $uri . '/assets/css/alesstec-mobile.css', ['softro-inline'], $ver);
+
+    $theme_dir = get_template_directory();
+    $inline_css = '';
+    foreach (['/assets/css/softro-inline.css', '/assets/css/alesstec-mobile.css', '/assets/css/alesstec-chrome.css'] as $rel_path) {
+        $full_path = $theme_dir . $rel_path;
+        if (is_readable($full_path)) {
+            $inline_css .= "\n" . file_get_contents($full_path);
+        }
+    }
+    if ($inline_css !== '') {
+        wp_add_inline_style('softro-bundle', $inline_css);
+    }
 
     wp_enqueue_script('jquery');
     $scripts = [
@@ -70,13 +74,15 @@ function softro_enqueue_assets() {
         'softro-throwable-helper' => 'throwable-helper.js',
         'softro-throwable' => 'Throwable.min.js',
         'softro-three' => 'three.js',
+        'softro-hero-cubes' => 'alesstec-hero-cubes.js',
         'softro-hover-effect' => 'hover-effect.umd.js',
         'softro-custom' => 'custom.js',
     ];
 
     $prev = ['jquery'];
     foreach ($scripts as $handle => $file) {
-        wp_enqueue_script($handle, $uri . '/assets/js/' . $file, $prev, $ver, true);
+        $js_ver = @filemtime($theme_dir . '/assets/js/' . $file);
+        wp_enqueue_script($handle, $uri . '/assets/js/' . $file, $prev, $js_ver ? (string) $js_ver : $ver, true);
         $prev = [$handle];
     }
 
@@ -93,6 +99,71 @@ function softro_enqueue_assets() {
 add_action('wp_enqueue_scripts', 'softro_enqueue_assets');
 add_action('elementor/preview/enqueue_styles', 'softro_enqueue_assets');
 add_action('elementor/preview/enqueue_scripts', 'softro_enqueue_assets');
+
+/**
+ * Helper to check if we are in an Elementor editor/preview context.
+ */
+function softro_is_elementor_preview() {
+    return class_exists('\Elementor\Plugin') && \Elementor\Plugin::$instance->preview->is_preview_mode();
+}
+
+/**
+ * Preconnect to external font and icon CDNs to reduce handshake latency.
+ */
+add_action('wp_head', function () {
+    if (is_admin()) {
+        return;
+    }
+    echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+    echo '<link rel="preconnect" href="https://use.fontawesome.com" crossorigin>' . "\n";
+}, 1);
+
+/**
+ * Move jQuery and jQuery Migrate to the footer on the frontend so they do not block initial render.
+ */
+add_action('wp_enqueue_scripts', function () {
+    if (is_admin() || softro_is_elementor_preview()) {
+        return;
+    }
+    foreach (['jquery', 'jquery-core', 'jquery-migrate'] as $handle) {
+        wp_scripts()->add_data($handle, 'group', 1);
+    }
+}, 100);
+
+/**
+ * Load external font and icon stylesheets asynchronously (non-render-blocking) on the frontend.
+ */
+add_filter('style_loader_tag', function ($html, $handle, $href, $media) {
+    if (is_admin() || softro_is_elementor_preview()) {
+        return $html;
+    }
+
+    $async_handles = [
+        'softro-google-fonts',
+        'softro-fa',
+        'softro-fa-shims',
+        'elementor-gf-roboto',
+        'elementor-gf-robotoslab',
+    ];
+
+    if (!in_array($handle, $async_handles, true)) {
+        return $html;
+    }
+
+    $async_html = preg_replace(
+        "/media=['\"][^'\"]*['\"]/",
+        "media=\"print\" onload=\"this.onload=null;this.media='all'\"",
+        $html,
+        1
+    );
+
+    if ($async_html === null || $async_html === $html) {
+        return $html;
+    }
+
+    return $async_html . '<noscript>' . $html . '</noscript>';
+}, 10, 4);
 
 require_once get_template_directory() . '/includes/elementor-widgets.php';
 
