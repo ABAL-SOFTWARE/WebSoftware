@@ -1,0 +1,9 @@
+# Uso opcional solo en desarrollo local para editar el tema en vivo sin rebuild:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+services:
+  wordpress:
+    volumes:
+      - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
+  wpcli:
+    volumes:
+      - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp

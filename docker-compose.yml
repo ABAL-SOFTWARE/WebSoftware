@@ -17,7 +17,7 @@ services:
       retries: 20
 
   wordpress:
-    image: wordpress:latest
+    build: .
     container_name: softro_wordpress
     restart: unless-stopped
     depends_on:
@@ -45,7 +45,6 @@ services:
         }
     volumes:
       - wp_data:/var/www/html
-      - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
 
   wpcli:
     image: wordpress:cli
@@ -64,13 +63,13 @@ services:
       WP_URL: ${WP_URL:-http://localhost:8090}
     volumes:
       - wp_data:/var/www/html
-      - ./wp-content/themes/softro-wp:/var/www/html/wp-content/themes/softro-wp
     entrypoint: /bin/sh
     command:
       - -c
       - |
         echo "Waiting for WordPress files..."
         until [ -f /var/www/html/wp-config.php ]; do sleep 2; done
+        until [ -f /var/www/html/wp-content/themes/softro-wp/style.css ]; do sleep 1; done
         echo "Waiting for database connection..."
         until wp db check --allow-root >/dev/null 2>&1; do sleep 2; done
         if ! wp core is-installed --allow-root; then
