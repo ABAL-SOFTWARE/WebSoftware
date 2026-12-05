@@ -104,9 +104,9 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $wa_num = !empty($s['form_whatsapp']) ? preg_replace('/\D+/', '', $s['form_whatsapp']) : '51986713925';
             ?>
             <div class="home2-banner-section global-style">
-                <div class="video-area" style="position:relative;">
+                <div class="video-area" style="position:relative;background:#000;">
                     <video autoplay loop="loop" muted playsinline preload="auto" style="filter: hue-rotate(<?php echo esc_attr($hue); ?>deg) saturate(<?php echo esc_attr($sat); ?>%);">
-                        <source src="<?php echo esc_url($s['video_url']); ?>" type="video/mp4">
+                        <source src="<?php echo esc_url(!empty($s['video_url']) ? $s['video_url'] : '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/home2-banner-video.mp4'); ?>" type="video/mp4">
                     </video>
                     <div class="alesstec-video-tint" style="position:absolute;inset:0;background:linear-gradient(135deg, <?php echo esc_attr($tint); ?>, rgba(14, 42, 168, 0.52));mix-blend-mode:color;pointer-events:none;"></div>
                 </div>
