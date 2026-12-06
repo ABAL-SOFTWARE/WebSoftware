@@ -1,116 +1,165 @@
-/* Preview Header & Footer heredados de https://alesstec.com/soporte-ti/ */
-.alesstec-soporte-header {
+/* Preview Header & Footer heredados de https://alesstec.com/ */
+.alesstec-home-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 999;
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  background-color: transparent;
-  transition: background-color 1s ease, min-height 0.2s ease, box-shadow 0.3s ease;
-  font-family: "Roboto", "Inter", sans-serif;
+  font-family: "Montserrat", "Inter", sans-serif;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.alesstec-soporte-header.is-sticky {
-  background-color: #1434cb;
-  min-height: 64px;
-  box-shadow: 0 20px 20px 0 rgba(0, 0, 0, 0.2);
-}
-
-.alesstec-soporte-header .alesstec-header-inner {
-  width: 100%;
-  max-width: 1200px;
+.alesstec-home-header .alesstec-topbar-wrap {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 10px 24px 0;
+  transition: padding 0.25s ease;
+}
+
+.alesstec-home-header .alesstec-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  padding: 0 6px 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: opacity 0.2s ease, max-height 0.25s ease, padding 0.25s ease;
+  max-height: 40px;
+  overflow: hidden;
 }
 
-.alesstec-soporte-header .alesstec-header-logo {
-  flex: 0 0 20%;
-  padding: 16px 0;
+.alesstec-home-header .alesstec-topbar-info {
   display: flex;
   align-items: center;
-  transition: padding 0.2s ease;
-  z-index: 10;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
-.alesstec-soporte-header.is-sticky .alesstec-header-logo {
-  padding: 8px 0;
+.alesstec-home-header .alesstec-topbar-info a,
+.alesstec-home-header .alesstec-topbar-info span {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.alesstec-soporte-header .alesstec-header-logo img {
-  width: 95%;
-  max-width: 210px;
+.alesstec-home-header .alesstec-topbar-info i {
+  color: #fcc324;
+  font-size: 13px;
+}
+
+.alesstec-home-header .alesstec-topbar-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alesstec-home-header .alesstec-topbar-socials a {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1534cc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.alesstec-home-header .alesstec-topbar-socials a:hover {
+  transform: translateY(-1px);
+}
+
+/* Barra glassmorphism flotante */
+.alesstec-home-header .alesstec-glass-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 24px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(8, 18, 56, 0.14);
+  transition: background-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease, padding 0.25s ease;
+}
+
+.alesstec-home-header .alesstec-header-logo {
+  flex: 0 0 auto;
+  width: 170px;
+}
+
+.alesstec-home-header .alesstec-header-logo img {
+  width: 100%;
   height: auto;
   display: block;
-  transition: max-width 0.2s ease;
 }
 
-.alesstec-soporte-header.is-sticky .alesstec-header-logo img {
-  max-width: 155px;
+.alesstec-home-header .alesstec-header-logo .logo-white {
+  display: none;
 }
 
-.alesstec-soporte-header .alesstec-header-nav {
-  flex: 0 0 60%;
+.alesstec-home-header .alesstec-header-nav {
+  flex: 1 1 auto;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  position: relative;
 }
 
-.alesstec-soporte-header .alesstec-nav-list {
+.alesstec-home-header .alesstec-nav-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 28px;
 }
 
-.alesstec-soporte-header .alesstec-nav-list > li {
+.alesstec-home-header .alesstec-nav-list > li {
   position: relative;
 }
 
-.alesstec-soporte-header .alesstec-nav-list > li > a {
-  color: #ffffff;
+.alesstec-home-header .alesstec-nav-list > li > a {
+  color: #1534cc;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 0;
+  padding: 10px 0;
   transition: color 0.2s ease;
 }
 
-.alesstec-soporte-header .alesstec-nav-list > li > a i {
-  font-size: 12px;
+.alesstec-home-header .alesstec-nav-list > li > a i {
+  font-size: 11px;
   transition: transform 0.2s ease;
 }
 
-.alesstec-soporte-header .alesstec-nav-list > li.has-children:hover > a i {
+.alesstec-home-header .alesstec-nav-list > li.has-children:hover > a i {
   transform: rotate(180deg);
 }
 
-.alesstec-soporte-header .alesstec-nav-list > li > a:hover,
-.alesstec-soporte-header .alesstec-nav-list > li > a:focus {
-  color: #fcc015;
+.alesstec-home-header .alesstec-nav-list > li > a:hover {
+  color: #fcc324;
 }
 
-.alesstec-soporte-header .alesstec-sub-menu {
+.alesstec-home-header .alesstec-sub-menu {
   list-style: none;
   margin: 0;
-  padding: 15px 0;
+  padding: 10px 0;
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 260px;
+  min-width: 265px;
   background-color: #ffffff;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(8, 18, 56, 0.16);
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
@@ -118,118 +167,157 @@
   z-index: 1000;
 }
 
-.alesstec-soporte-header .has-children:hover > .alesstec-sub-menu,
-.alesstec-soporte-header .has-children:focus-within > .alesstec-sub-menu {
+.alesstec-home-header .has-children:hover > .alesstec-sub-menu,
+.alesstec-home-header .has-children:focus-within > .alesstec-sub-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.alesstec-soporte-header .alesstec-sub-menu li a {
+.alesstec-home-header .alesstec-sub-menu li a {
   display: block;
-  padding: 10px 20px;
-  color: #1434cb;
-  font-size: 15px;
+  padding: 10px 18px;
+  color: #1534cc;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.alesstec-soporte-header .alesstec-sub-menu li a:hover,
-.alesstec-soporte-header .alesstec-sub-menu li a.is-active {
-  background-color: #1434cb;
+.alesstec-home-header .alesstec-sub-menu li a:hover {
+  background-color: #1534cc;
   color: #ffffff;
 }
 
-.alesstec-soporte-header .alesstec-header-cta {
-  flex: 0 0 20%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.alesstec-soporte-header .alesstec-cta-btn {
+.alesstec-home-header .alesstec-cta-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #fcc324;
+  background-color: #1534cc;
   color: #ffffff;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   padding: 12px 24px;
   border-radius: 50px;
   text-decoration: none;
-  line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.alesstec-soporte-header .alesstec-cta-btn:hover,
-.alesstec-soporte-header .alesstec-cta-btn:focus {
-  background-color: #fcd915;
-  color: #ffffff;
+.alesstec-home-header .alesstec-cta-btn:hover {
+  background-color: #fcc324;
+  color: #0b142c;
   transform: translateY(-1px);
 }
 
-/* Botón hamburguesa animado (3 líneas -> X) */
-.alesstec-soporte-header .alesstec-mobile-toggle {
+/* Estado Sticky al hacer scroll: barra azul sólida #1534CC */
+.alesstec-home-header.is-sticky {
+  background-color: #1534cc;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.alesstec-home-header.is-sticky .alesstec-topbar {
+  max-height: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+.alesstec-home-header.is-sticky .alesstec-topbar-wrap {
+  padding-top: 0;
+}
+
+.alesstec-home-header.is-sticky .alesstec-glass-bar {
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 10px 0;
+}
+
+.alesstec-home-header.is-sticky .alesstec-header-logo .logo-color {
+  display: none;
+}
+
+.alesstec-home-header.is-sticky .alesstec-header-logo .logo-white {
+  display: block;
+}
+
+.alesstec-home-header.is-sticky .alesstec-nav-list > li > a {
+  color: #ffffff;
+}
+
+.alesstec-home-header.is-sticky .alesstec-nav-list > li > a:hover {
+  color: #fcc324;
+}
+
+.alesstec-home-header.is-sticky .alesstec-cta-btn {
+  background-color: #fcc324;
+  color: #0b142c;
+}
+
+/* Botón hamburguesa móvil */
+.alesstec-home-header .alesstec-mobile-toggle {
   display: none;
   position: relative;
   width: 30px;
   height: 30px;
   background: transparent;
   border: 0;
-  color: #ffffff;
-  font-size: 30px;
+  color: #1534cc;
+  font-size: 28px;
   padding: 0;
   cursor: pointer;
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle::before,
-.alesstec-soporte-header .alesstec-mobile-toggle::after,
-.alesstec-soporte-header .alesstec-mobile-toggle span {
+.alesstec-home-header.is-sticky .alesstec-mobile-toggle {
+  color: #ffffff;
+}
+
+.alesstec-home-header .alesstec-mobile-toggle::before,
+.alesstec-home-header .alesstec-mobile-toggle::after,
+.alesstec-home-header .alesstec-mobile-toggle span {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
   width: 1em;
-  height: 0.06em;
+  height: 0.08em;
   background: currentColor;
   transition: all 0.3s ease-in-out;
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle::before {
-  transform: translate(-50%, calc(-50% + 0.15em));
+.alesstec-home-header .alesstec-mobile-toggle::before {
+  transform: translate(-50%, calc(-50% + 0.22em));
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle::after {
-  transform: translate(-50%, calc(-50% - 0.15em));
+.alesstec-home-header .alesstec-mobile-toggle::after {
+  transform: translate(-50%, calc(-50% - 0.22em));
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle span {
+.alesstec-home-header .alesstec-mobile-toggle span {
   transform: translate(-50%, -50%);
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle.is-active::before {
+.alesstec-home-header .alesstec-mobile-toggle.is-active::before {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle.is-active::after {
+.alesstec-home-header .alesstec-mobile-toggle.is-active::after {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.alesstec-soporte-header .alesstec-mobile-toggle.is-active span {
+.alesstec-home-header .alesstec-mobile-toggle.is-active span {
   opacity: 0;
 }
 
-.alesstec-soporte-header .alesstec-mobile-drawer {
+.alesstec-home-header .alesstec-mobile-drawer {
   position: absolute;
   top: 100%;
   left: 0;
   width: 100%;
   background-color: #ffffff;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
-  padding: 15px 0;
+  padding: 12px 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
@@ -237,243 +325,270 @@
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
 }
 
-.alesstec-soporte-header .alesstec-mobile-drawer.is-open {
+.alesstec-home-header .alesstec-mobile-drawer.is-open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
 }
 
-.alesstec-soporte-header .alesstec-mobile-drawer ul {
+.alesstec-home-header .alesstec-mobile-drawer ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.alesstec-soporte-header .alesstec-mobile-drawer a {
+.alesstec-home-header .alesstec-mobile-drawer a {
   display: block;
   padding: 12px 24px;
-  color: #1434cb;
-  font-size: 20px;
+  color: #1534cc;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.alesstec-soporte-header .alesstec-mobile-drawer ul ul a {
+.alesstec-home-header .alesstec-mobile-drawer ul ul a {
   padding-left: 40px;
-  font-size: 17px;
+  font-size: 14px;
 }
 
-.alesstec-soporte-header .alesstec-mobile-drawer a:hover {
-  background-color: #1434cb;
+.alesstec-home-header .alesstec-mobile-drawer a:hover {
+  background-color: #1534cc;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .alesstec-soporte-header .alesstec-header-inner {
-    padding: 14px 20px;
-  }
-  .alesstec-soporte-header .alesstec-header-logo {
-    flex: 0 0 auto;
-    width: 170px;
-    padding: 0;
-  }
-  .alesstec-soporte-header .alesstec-header-logo img {
-    width: 85%;
-  }
-  .alesstec-soporte-header .alesstec-header-nav {
-    flex: 1 1 auto;
-    padding-right: 16px;
-  }
-  .alesstec-soporte-header .alesstec-header-cta {
-    flex: 0 0 auto;
-  }
-  .alesstec-soporte-header .alesstec-nav-list {
+  .alesstec-home-header .alesstec-topbar {
     display: none;
   }
-  .alesstec-soporte-header .alesstec-mobile-toggle {
+  .alesstec-home-header .alesstec-nav-list {
+    display: none;
+  }
+  .alesstec-home-header .alesstec-mobile-toggle {
     display: inline-block;
   }
 }
 
 @media (max-width: 767px) {
-  .alesstec-soporte-header {
-    min-height: 76px;
-  }
-  .alesstec-soporte-header .alesstec-header-cta {
+  .alesstec-home-header .alesstec-header-cta {
     display: none;
   }
-  .alesstec-soporte-header .alesstec-header-inner {
-    padding: 14px 16px 14px 24px;
+  .alesstec-home-header .alesstec-topbar-wrap {
+    padding: 8px 14px 0;
   }
-  .alesstec-soporte-header .alesstec-header-logo {
-    width: 40%;
-    min-width: 135px;
-    max-width: 170px;
+  .alesstec-home-header .alesstec-glass-bar {
+    padding: 10px 16px;
+    border-radius: 14px;
   }
-  .alesstec-soporte-header .alesstec-header-logo img {
-    width: 100%;
-  }
-  .alesstec-soporte-header .alesstec-header-nav {
-    padding-right: 0;
+  .alesstec-home-header .alesstec-header-logo {
+    width: 145px;
   }
 }
 
-/* Footer heredado de https://alesstec.com/soporte-ti/ */
-.alesstec-soporte-footer {
+/* Nuevo Footer heredado de https://alesstec.com/ */
+.alesstec-home-footer {
   background-color: #1534cc;
-  color: rgba(255, 255, 255, 0.88);
-  font-family: "Roboto", "Inter", sans-serif;
+  color: #ffffff;
+  font-family: "Montserrat", "Inter", sans-serif;
+  padding: 44px 24px 20px;
 }
 
-.alesstec-soporte-footer .alesstec-footer-main {
-  max-width: 1350px;
+.alesstec-home-footer .alesstec-footer-shell {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 50px 24px;
+}
+
+.alesstec-home-footer .alesstec-footer-card {
+  background-color: rgba(5, 13, 46, 0.16);
+  border-radius: 20px;
+  padding: 42px 36px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: 1.05fr 1.15fr 1.1fr 1.2fr;
+  gap: 28px;
   align-items: start;
 }
 
-.alesstec-soporte-footer .alesstec-footer-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-}
-
-.alesstec-soporte-footer .alesstec-footer-brand img {
-  width: 60%;
-  max-width: 240px;
+.alesstec-home-footer .alesstec-footer-brand img {
+  width: 185px;
+  max-width: 100%;
   height: auto;
   display: block;
+  margin-bottom: 22px;
 }
 
-.alesstec-soporte-footer .alesstec-footer-socials {
+.alesstec-home-footer .alesstec-footer-pills {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.alesstec-soporte-footer .alesstec-footer-socials a {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  color: #1434cb;
+.alesstec-home-footer .alesstec-footer-pills a {
+  width: 155px;
+  height: 40px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  text-decoration: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.alesstec-soporte-footer .alesstec-footer-socials a:hover {
-  transform: translateY(-2px);
-  opacity: 0.92;
+.alesstec-home-footer .alesstec-footer-pills a:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #1534cc;
 }
 
-.alesstec-soporte-footer .alesstec-footer-col h2,
-.alesstec-soporte-footer .alesstec-footer-col h3 {
-  font-family: "Roboto", "Inter", sans-serif;
-  font-size: 25px;
-  font-weight: 900;
+.alesstec-home-footer .alesstec-footer-col h4 {
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
   color: #ffffff;
-  margin: 0 0 18px 0;
+  margin: 0 0 16px;
 }
 
-.alesstec-soporte-footer .alesstec-footer-links {
+.alesstec-home-footer .alesstec-footer-links {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.alesstec-soporte-footer .alesstec-footer-links li a {
+.alesstec-home-footer .alesstec-footer-links li a {
   display: inline-block;
-  padding: 8px 0;
-  font-size: 14px;
-  line-height: 1.3;
+  padding: 6px 0;
   color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.alesstec-soporte-footer .alesstec-footer-links li a:hover {
+.alesstec-home-footer .alesstec-footer-links li a:hover {
+  color: #fcc324;
+}
+
+.alesstec-home-footer .alesstec-footer-info-block {
+  margin-bottom: 16px;
+}
+
+.alesstec-home-footer .alesstec-footer-info-block .info-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
   color: #ffffff;
+  margin-bottom: 4px;
 }
 
-.alesstec-soporte-footer .alesstec-footer-links li a.is-active {
-  color: #f6b930;
-}
-
-.alesstec-soporte-footer .alesstec-footer-contact {
-  list-style: none;
+.alesstec-home-footer .alesstec-footer-info-block p,
+.alesstec-home-footer .alesstec-footer-info-block a {
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
 }
 
-.alesstec-soporte-footer .alesstec-footer-contact li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 17px;
-  font-weight: 600;
+.alesstec-home-footer .alesstec-footer-info-block a:hover {
+  color: #fcc324;
+}
+
+.alesstec-home-footer .alesstec-newsletter-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.88);
 }
 
-.alesstec-soporte-footer .alesstec-footer-contact li i {
-  color: #f6b930;
-  font-size: 18px;
+.alesstec-home-footer .alesstec-newsletter-row {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50px;
+  padding: 4px 4px 4px 16px;
+  margin-bottom: 12px;
+}
+
+.alesstec-home-footer .alesstec-newsletter-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.alesstec-home-footer .alesstec-newsletter-row input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.alesstec-home-footer .alesstec-newsletter-row button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: #fcc324;
+  color: #0b142c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
   flex: 0 0 auto;
 }
 
-.alesstec-soporte-footer .alesstec-footer-bottom {
-  background-color: #1434cb;
-  padding: 0 24px 15px;
+.alesstec-home-footer .alesstec-newsletter-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
 }
 
-.alesstec-soporte-footer .alesstec-footer-bottom-inner {
-  max-width: 1200px;
-  margin: 0 auto;
+.alesstec-home-footer .alesstec-newsletter-check a {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
-.alesstec-soporte-footer .alesstec-footer-divider {
-  border-top: 1px solid #888888;
-  padding-top: 15px;
-  text-align: center;
+.alesstec-home-footer .alesstec-footer-legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 8px 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.alesstec-soporte-footer .alesstec-footer-bottom p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 14px;
-  font-weight: 400;
+.alesstec-home-footer .alesstec-footer-legal a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
 }
 
-@media (max-width: 767px) {
-  .alesstec-soporte-footer .alesstec-footer-main {
+.alesstec-home-footer .alesstec-footer-legal a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 991px) {
+  .alesstec-home-footer .alesstec-footer-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .alesstec-home-footer .alesstec-footer-card {
     grid-template-columns: 1fr;
-    text-align: center;
-    padding: 40px 20px 20px;
+    padding: 28px 20px;
   }
-  .alesstec-soporte-footer .alesstec-footer-col h2,
-  .alesstec-soporte-footer .alesstec-footer-col h3 {
-    font-size: 28px;
-  }
-  .alesstec-soporte-footer .alesstec-footer-contact li {
+  .alesstec-home-footer .alesstec-footer-legal {
     justify-content: center;
-    font-size: 15px;
-  }
-  .alesstec-soporte-footer .alesstec-footer-bottom p {
-    font-size: 12px;
+    text-align: center;
   }
 }

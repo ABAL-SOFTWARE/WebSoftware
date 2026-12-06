@@ -1314,22 +1314,16 @@
     });
   });
 
-  // Our work Hover
+  // Our work Hover (scoped per section)
   $(".our-work-list ul li").on({
     mouseenter: function () {
-      // Remove the 'active' class from all content list items
-      $(".our-work-list ul li").removeClass("active");
-      // Add the 'active' class to the hovered content list item
+      var $section = $(this).closest(".home2-our-work-section");
+      $section.find(".our-work-list ul li").removeClass("active");
       $(this).addClass("active");
 
-      // Get the index of the hovered content list item
       var index = $(this).index();
-
-      // Remove the 'active' class from all image list items in both our-work containers
-      $(".our-work-img ul li").removeClass("active");
-
-      // Add the 'active' class to the corresponding image list items in both our-work containers
-      $(".our-work-img").each(function () {
+      $section.find(".our-work-img ul li").removeClass("active");
+      $section.find(".our-work-img").each(function () {
         $(this)
           .find("ul li:eq(" + index + ")")
           .addClass("active");

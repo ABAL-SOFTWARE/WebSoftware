@@ -1255,6 +1255,453 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             <?php
         }
     }
+
+    // softro_pain_points (Empatía / Problema usando diseño .case-study-section.style-2 idéntico a Beneficios)
+    class Softro_Pain_Points_Widget extends Softro_Base_Widget {
+        public function get_name() { return 'softro_pain_points'; }
+        public function get_title() { return __('Alesstec Problemas / Empatía', 'softro-wp'); }
+        public function get_icon() { return 'eicon-alert'; }
+
+        protected function register_controls() {
+            $wa = 'https://wa.me/51986713925?text=Hola,%20quiero%20automatizar%20los%20procesos%20de%20mi%20empresa.';
+            $this->start_controls_section('content', ['label' => __('Contenido', 'softro-wp')]);
+            $this->add_control('subtitle', ['label' => 'Subtítulo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '¿Te sientes identificado?']);
+            $this->add_control('title', ['label' => 'Título', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => '¿Tu empresa trabaja con Excel, procesos manuales o sistemas que no se adaptan?']);
+            $this->add_control('lead', ['label' => 'Texto derecho', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Convertimos ese desorden operativo en software a medida']);
+            $this->add_control('btn_url', ['label' => 'Enlace botón', 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => $wa]]);
+            $this->add_control('btn_text', ['label' => 'Texto botón', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Solicitar Diagnóstico']);
+
+            $rep = new \Elementor\Repeater();
+            $rep->add_control('url', ['label' => 'Enlace', 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => $wa]]);
+            $rep->add_control('title', ['label' => 'Título del problema', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Procesos lentos y manuales']);
+            $rep->add_control('img', ['label' => 'Imagen', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-7.webp']]);
+            $rep->add_control('badge', ['label' => 'Etiqueta', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Cuello de botella']);
+            $rep->add_control('desc', ['label' => 'Descripción', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Tu equipo pierde horas copiando datos entre hojas de Excel, correos y WhatsApp en lugar de enfocarse en vender.']);
+            $rep->add_control('m1_num', ['label' => 'Métrica 1 número', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '15']);
+            $rep->add_control('m1_suf', ['label' => 'Métrica 1 sufijo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '+']);
+            $rep->add_control('m1_lbl', ['label' => 'Métrica 1 etiqueta', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Horas perdidas/sem']);
+            $rep->add_control('m2_num', ['label' => 'Métrica 2 número', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '3']);
+            $rep->add_control('m2_suf', ['label' => 'Métrica 2 sufijo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'x']);
+            $rep->add_control('m2_lbl', ['label' => 'Métrica 2 etiqueta', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Más reprocesos']);
+            $rep->add_control('btn_text', ['label' => 'Texto botón', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Automatizar ahora']);
+
+            $this->add_control('items', [
+                'label'       => __('Elementos', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::REPEATER,
+                'fields'      => $rep->get_controls(),
+                'title_field' => '{{{ title }}}',
+                'default'     => [
+                    [
+                        'url'      => ['url' => $wa],
+                        'title'    => 'Procesos lentos y manuales',
+                        'img'      => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-7.webp'],
+                        'badge'    => 'Cuello de botella',
+                        'desc'     => 'Tu equipo pierde horas copiando datos entre hojas de Excel, correos y WhatsApp en lugar de enfocarse en vender.',
+                        'm1_num'   => '15',
+                        'm1_suf'   => '+',
+                        'm1_lbl'   => 'Horas perdidas/sem',
+                        'm2_num'   => '3',
+                        'm2_suf'   => 'x',
+                        'm2_lbl'   => 'Más reprocesos',
+                        'btn_text' => 'Automatizar ahora',
+                    ],
+                    [
+                        'url'      => ['url' => $wa],
+                        'title'    => 'Pérdida de información y errores',
+                        'img'      => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-8.webp'],
+                        'badge'    => 'Alto riesgo',
+                        'desc'     => 'Archivos desactualizados, duplicidad de datos y errores de digitación cuando varias personas editan reportes a la vez.',
+                        'm1_num'   => '30',
+                        'm1_suf'   => '%',
+                        'm1_lbl'   => 'Errores manuales',
+                        'm2_num'   => '0',
+                        'm2_suf'   => '',
+                        'm2_lbl'   => 'Trazabilidad real',
+                        'btn_text' => 'Centralizar datos',
+                    ],
+                    [
+                        'url'      => ['url' => $wa],
+                        'title'    => 'Sistemas que no se adaptan',
+                        'img'      => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-9.webp'],
+                        'badge'    => 'Sin escalabilidad',
+                        'desc'     => 'Pagas licencias por plataformas rígidas que no encajan con tus flujos reales ni se integran con tu facturación o stock.',
+                        'm1_num'   => '100',
+                        'm1_suf'   => '%',
+                        'm1_lbl'   => 'Dependencia rígida',
+                        'm2_num'   => '0',
+                        'm2_suf'   => '',
+                        'm2_lbl'   => 'Integración nativa',
+                        'btn_text' => 'Cotizar a medida',
+                    ],
+                ],
+            ]);
+            $this->end_controls_section();
+            $this->add_style_controls('h1, h2, h3, h4', 'p');
+        }
+
+        protected function render() {
+            $s = $this->get_settings_for_display();
+            $items = (array) ($s['items'] ?? []);
+            $arrow_svg = '<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.36416 4.94965C6.37964 5.4563 8.04642 6.14443 8.42737 6.1533L12.6752 6.1533L4.95937 13.8691C4.68614 14.1423 4.68613 14.5853 4.95937 14.8586C5.23261 15.1318 5.67561 15.1318 5.94884 14.8586L13.6646 7.14277L13.6646 11.3906C13.6647 11.7769 14.4631 13.4349 14.8494 13.4349C15.2358 13.4349 15.0638 11.7769 15.0638 11.3905L15.0638 5.45369C15.0637 5.06735 14.7506 4.75418 14.3642 4.7541L8.42738 4.7541C8.0235 4.75902 6.35447 4.48622 6.36416 4.94965Z" /></g></svg>';
+            ?>
+<div class="case-study-section style-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 mb-60">
+                <div class="section-title three">
+                    <div class="left-content">
+                        <span><?php echo esc_html($s['subtitle'] ?? ''); ?></span>
+                        <h2 class="text-anim"><?php echo esc_html($s['title'] ?? ''); ?></h2>
+                    </div>
+                    <div class="right-content">
+                        <?php if (!empty($s['lead'])): ?>
+                            <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($s['btn_text'])): ?>
+                            <a class="view-more-btn" href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>">
+                                <?php echo esc_html($s['btn_text']); ?> <?php echo $arrow_svg; ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row gy-4">
+            <?php foreach ($items as $i => $item): ?>
+            <div class="col-lg-4 col-md-6 fade_anim" data-delay=".<?php echo $i + 1; ?>" data-duration="2" data-ease="bounce">
+                <div class="case-study-card style-2">
+                    <div class="case-study-img-wrap">
+                        <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
+                            <div class="shape-hover-img" data-displacement="/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png" data-intensity="0.6" data-speedin="1" data-speedout="1">
+                                <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
+                            </div>
+                        </a>
+                        <?php if (!empty($item['badge'])): ?>
+                            <div class="batch">
+                                <span><?php echo esc_html($item['badge']); ?></span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="case-study-content">
+                        <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title'] ?? ''); ?></a></h3>
+                        <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
+                        <ul>
+                            <li>
+                                <div class="counter-content">
+                                    <div class="number">
+                                        <h2 class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></h2>
+                                        <span><?php echo esc_html($item['m1_suf'] ?? ''); ?></span>
+                                    </div>
+                                    <p><?php echo esc_html($item['m1_lbl'] ?? ''); ?></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="counter-content">
+                                    <div class="number">
+                                        <h2 class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></h2>
+                                        <span><?php echo esc_html($item['m2_suf'] ?? ''); ?></span>
+                                    </div>
+                                    <p><?php echo esc_html($item['m2_lbl'] ?? ''); ?></p>
+                                </div>
+                            </li>
+                        </ul>
+                        <?php if (!empty($item['btn_text'])): ?>
+                            <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
+                                <?php echo esc_html($item['btn_text']); ?> <?php echo $arrow_svg; ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+            <?php
+        }
+    }
+
+    // softro_solutions (Valor / Solución usando diseño .home2-our-work-section idéntico a Industrias)
+    class Softro_Solutions_Widget extends Softro_Base_Widget {
+        public function get_name() { return 'softro_solutions'; }
+        public function get_title() { return __('Alesstec Soluciones a Medida', 'softro-wp'); }
+        public function get_icon() { return 'eicon-cogs'; }
+
+        protected function register_controls() {
+            $wa = 'https://wa.me/51986713925?text=Hola,%20quisiera%20cotizar%20una%20solucion%20de%20software%20a%20medida.';
+            $this->start_controls_section('content', ['label' => __('Contenido', 'softro-wp')]);
+            $this->add_control('subtitle', ['label' => 'Subtítulo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Nuestras Soluciones']);
+            $this->add_control('title', ['label' => 'Título', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Soluciones a medida para optimizar tu negocio']);
+
+            $rep = new \Elementor\Repeater();
+            $rep->add_control('img', ['label' => 'Imagen izquierda', 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-10.webp']]);
+            $rep->add_control('pct', ['label' => 'Porcentaje', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '99']);
+            $rep->add_control('metric', ['label' => 'Métrica', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Control operativo']);
+            $rep->add_control('right_icon', ['label' => 'Icono derecha', 'type' => \Elementor\Controls_Manager::ICONS, 'default' => ['value' => '', 'library' => '']]);
+            $rep->add_control('title', ['label' => 'Solución', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Sistemas de gestión empresarial (ERP)']);
+            $rep->add_control('url', ['label' => 'Enlace', 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => $wa]]);
+            $rep->add_control('desc', ['label' => 'Descripción', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Control integral de ventas, inventarios, compras y reportes gerenciales adaptados a tu operación.']);
+
+            $this->add_control('items', [
+                'label'       => __('Elementos', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::REPEATER,
+                'fields'      => $rep->get_controls(),
+                'title_field' => '{{{ title }}}',
+                'default'     => [
+                    [
+                        'img'    => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-10.webp'],
+                        'pct'    => '99',
+                        'metric' => 'Control operativo',
+                        'title'  => 'Sistemas de gestión empresarial (ERP)',
+                        'url'    => ['url' => $wa],
+                        'desc'   => 'Control integral de ventas, inventarios, compras y reportes gerenciales adaptados a tu operación.',
+                    ],
+                    [
+                        'img'    => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-11.webp'],
+                        'pct'    => '85',
+                        'metric' => 'Ahorro de tiempo',
+                        'title'  => 'Automatización de procesos',
+                        'url'    => ['url' => $wa],
+                        'desc'   => 'Eliminamos tareas manuales repetitivas conectando flujos de trabajo, alertas automáticas y aprobaciones.',
+                    ],
+                    [
+                        'img'    => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/portfolio-12.webp'],
+                        'pct'    => '100',
+                        'metric' => 'A tu medida',
+                        'title'  => 'Aplicaciones web a medida',
+                        'url'    => ['url' => $wa],
+                        'desc'   => 'Plataformas rápidas, seguras y accesibles desde cualquier dispositivo, diseñadas para tu flujo real.',
+                    ],
+                    [
+                        'img'    => ['url' => '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/award-img.webp'],
+                        'pct'    => '100',
+                        'metric' => 'Sincronización API',
+                        'title'  => 'Integraciones con otros sistemas',
+                        'url'    => ['url' => $wa],
+                        'desc'   => 'Conectamos tu software con SUNAT, pasarelas de pago, WhatsApp, CRM y ERPs existentes vía API.',
+                    ],
+                ],
+            ]);
+            $this->end_controls_section();
+            $this->add_style_controls('h1, h2, h3, h4', 'p');
+        }
+
+        protected function render() {
+            $s = $this->get_settings_for_display();
+            $items = (array) ($s['items'] ?? []);
+            $default_svgs = [
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/><path d="M9 12l-2 2 2 2"/><path d="M15 12l2 2-2 2"/><path d="M13 11l-2 6"/></svg>',
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8"/><path d="M8.3 13.1l7.4 3.8"/></svg>',
+            ];
+            ?>
+<div class="home2-our-work-section">
+    <div class="container one">
+        <div class="row">
+            <div class="col-lg-12 mb-60">
+                <div class="section-title three">
+                    <div class="left-content">
+                        <span><?php echo esc_html($s['subtitle'] ?? ''); ?></span>
+                        <h2 class="text-anim"><?php echo esc_html($s['title'] ?? ''); ?></h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="our-work-wrapper">
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-lg-4 col-md-5 d-md-block d-none">
+                        <div class="our-work-img">
+                            <ul>
+                                <?php foreach ($items as $i => $item): ?>
+                                <li class="<?php echo $i === 0 ? 'active' : ''; ?>">
+                                    <div class="single-img">
+                                        <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
+                                    </div>
+                                    <div class="counter-wrap">
+                                        <div class="counter-content">
+                                            <div class="number">
+                                                <h3><?php echo esc_html($item['pct'] ?? ''); ?></h3>
+                                                <span>%</span>
+                                            </div>
+                                            <span><?php echo esc_html($item['metric'] ?? ''); ?></span>
+                                        </div>
+                                        <svg class="arrow" width="15" height="15" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 14L13 2M13 2C10.3333 2.5 4.5 3.5 1 2M13 2C12.5 4.5 11.5 10 13 14" stroke-width="2" stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 col-md-6">
+                        <div class="row justify-content-between align-items-center">
+                            <div class="col-xxl-8 col-lg-7">
+                                <div class="our-work-list">
+                                    <ul>
+                                        <?php foreach ($items as $i => $item): ?>
+                                        <li class="<?php echo $i === 0 ? 'active ' : ''; ?>fade_anim" data-delay=".2" data-fade-from="top">
+                                            <h2>
+                                                <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
+                                                    <?php echo esc_html($item['title'] ?? ''); ?>
+                                                </a>
+                                            </h2>
+                                            <div class="our-work-content">
+                                                <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
+                                            </div>
+                                        </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 d-lg-block d-none">
+                                <div class="our-work-img two">
+                                    <ul>
+                                        <?php foreach ($items as $i => $item): ?>
+                                        <li class="<?php echo $i === 0 ? 'active' : ''; ?>">
+                                            <div class="single-img alesstec-industry-icon-box">
+                                                <?php
+                                                if (!empty($item['right_icon']['value'])) {
+                                                    \Elementor\Icons_Manager::render_icon($item['right_icon'], ['aria-hidden' => 'true']);
+                                                } else {
+                                                    echo $default_svgs[$i % count($default_svgs)];
+                                                }
+                                                ?>
+                                            </div>
+                                        </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <?php
+        }
+    }
+
+    // softro_faq (Preguntas Frecuentes usando diseño nativo .home5-faq-section + .faq-wrap.two.style-2)
+    class Softro_Faq_Widget extends Softro_Base_Widget {
+        public function get_name() { return 'softro_faq'; }
+        public function get_title() { return __('Alesstec Preguntas Frecuentes (FAQ)', 'softro-wp'); }
+        public function get_icon() { return 'eicon-accordion'; }
+
+        protected function register_controls() {
+            $wa = 'https://wa.me/51986713925?text=Hola,%20tengo%20una%20consulta%20sobre%20desarrollo%20de%20software.';
+            $this->start_controls_section('content', ['label' => __('Contenido', 'softro-wp')]);
+            $this->add_control('subtitle', ['label' => 'Subtítulo', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Resolvemos tus Dudas']);
+            $this->add_control('title', ['label' => 'Título', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Preguntas frecuentes - FAQ']);
+            $this->add_control('lead', ['label' => 'Descripción', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Todo lo que necesitas saber antes de iniciar tu proyecto de software a medida con Alesstec.']);
+            $this->add_control('btn_url', ['label' => 'Enlace botón', 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => $wa]]);
+            $this->add_control('btn_text', ['label' => 'Texto botón', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Consultar por WhatsApp']);
+
+            $rep = new \Elementor\Repeater();
+            $rep->add_control('question', ['label' => 'Pregunta', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '¿Cuánto cuesta un software a medida?']);
+            $rep->add_control('answer', ['label' => 'Respuesta', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'El costo depende del alcance, módulos e integraciones que necesite tu empresa. Tras una breve reunión de diagnóstico gratuita te entregamos una propuesta cerrada sin sorpresas.']);
+
+            $this->add_control('items', [
+                'label'       => __('Preguntas', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::REPEATER,
+                'fields'      => $rep->get_controls(),
+                'title_field' => '{{{ question }}}',
+                'default'     => [
+                    [
+                        'question' => '¿Cuánto cuesta un software a medida?',
+                        'answer'   => 'El costo depende del alcance, módulos e integraciones que necesite tu empresa. Tras una breve reunión de diagnóstico gratuita te entregamos una propuesta cerrada sin costos ocultos ni licencias por usuario.',
+                    ],
+                    [
+                        'question' => '¿Cuánto tiempo toma el desarrollo?',
+                        'answer'   => 'Un MVP o sistema modular suele estar listo entre 4 y 8 semanas, con avances semanales validados contigo desde el primer sprint.',
+                    ],
+                    [
+                        'question' => '¿Brindan atención y soporte en Lima?',
+                        'answer'   => 'Sí, contamos con equipo de ingeniería en Lima, Perú (sedes SMP y Los Olivos), con atención presencial o remota según lo requiera tu operación.',
+                    ],
+                    [
+                        'question' => '¿Qué sucede después de la entrega del sistema?',
+                        'answer'   => 'Capacitamos a tu equipo, entregamos documentación y te acompañamos con soporte técnico continuo, monitoreo y evolución de nuevas funcionalidades.',
+                    ],
+                    [
+                        'question' => '¿Puedo solicitar una demostración o demo?',
+                        'answer'   => 'Por supuesto. Agenda una asesoría gratuita de 30 minutos y te mostraremos casos reales y flujos funcionando en vivo.',
+                    ],
+                ],
+            ]);
+            $this->end_controls_section();
+            $this->add_style_controls('h1, h2, h3, h4', 'p');
+        }
+
+        protected function render() {
+            $s = $this->get_settings_for_display();
+            $items = (array) ($s['items'] ?? []);
+            $acc_id = 'faqAccordion-' . esc_attr($this->get_id());
+            ?>
+<div class="home5-faq-section">
+    <div class="faq-section-area">
+        <div class="container">
+            <div class="row gy-4 align-items-start justify-content-between">
+                <div class="col-lg-5">
+                    <div class="section-title alesstec-faq-title">
+                        <?php if (!empty($s['subtitle'])): ?>
+                            <span><?php echo esc_html($s['subtitle']); ?></span>
+                        <?php endif; ?>
+                        <h2 class="text-anim"><?php echo esc_html($s['title'] ?? ''); ?></h2>
+                        <?php if (!empty($s['lead'])): ?>
+                            <p><?php echo esc_html($s['lead']); ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($s['btn_text'])): ?>
+                            <div class="alesstec-faq-cta">
+                                <a href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>" class="primary-btn1">
+                                    <span><?php echo esc_html($s['btn_text']); ?> <?php echo $this->btn_arrow_svg(); ?></span>
+                                    <span><?php echo esc_html($s['btn_text']); ?> <?php echo $this->btn_arrow_svg(); ?></span>
+                                </a>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="faq-wrap two style-2">
+                        <div class="accordion" id="<?php echo $acc_id; ?>">
+                            <?php foreach ($items as $i => $item):
+                                $item_id = $acc_id . '-item-' . $i;
+                                $is_first = ($i === 0);
+                            ?>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="<?php echo $item_id; ?>-head">
+                                    <button class="accordion-button<?php echo $is_first ? '' : ' collapsed'; ?>" type="button" data-bs-toggle="collapse" data-bs-target="#<?php echo $item_id; ?>-body" aria-expanded="<?php echo $is_first ? 'true' : 'false'; ?>" aria-controls="<?php echo $item_id; ?>-body">
+                                        <?php echo esc_html($item['question'] ?? ''); ?>
+                                    </button>
+                                </h2>
+                                <div id="<?php echo $item_id; ?>-body" class="accordion-collapse collapse<?php echo $is_first ? ' show' : ''; ?>" aria-labelledby="<?php echo $item_id; ?>-head" data-bs-parent="#<?php echo $acc_id; ?>">
+                                    <div class="accordion-body">
+                                        <?php echo esc_html($item['answer'] ?? ''); ?>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <?php
+        }
+    }
+
     $widgets = [
         new Softro_Hero_Widget(),
         new Softro_About_Widget(),
@@ -1262,10 +1709,13 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         new Softro_Portfolio_Widget(),
         new Softro_Process_Widget(),
         new Softro_Clients_Widget(),
+        new Softro_Pain_Points_Widget(),
+        new Softro_Solutions_Widget(),
         new Softro_Testimonial_Widget(),
         new Softro_Case_Study_Widget(),
         new Softro_Industries_Widget(),
         new Softro_Blog_Widget(),
+        new Softro_Faq_Widget(),
         new Softro_Cta_Widget(),
     ];
     foreach ($widgets as $w) {

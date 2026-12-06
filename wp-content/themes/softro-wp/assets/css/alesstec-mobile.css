@@ -186,14 +186,14 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   justify-content: center;
   width: 100%;
   max-width: 470px;
-  min-height: 620px;
-  padding: 46px 38px 42px;
+  min-height: 540px;
+  padding: 36px 34px 34px;
   border-radius: 16px;
   background: #ffffff;
   border: 1px solid rgba(17, 24, 39, 0.1);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  transform: scale(0.98);
-  transform-origin: right center;
+  transform: scale(1);
+  transform-origin: center center;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s ease,
     border-color 0.35s ease;
@@ -204,15 +204,17 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   .home2-banner-section {
     min-height: 760px !important;
     height: auto !important;
+    overflow: visible !important;
     display: flex;
     align-items: center;
-    padding: 120px 0 56px;
+    padding: 175px 0 88px !important;
   }
 
   .home2-banner-section .video-area {
     position: absolute !important;
     inset: 0 !important;
     height: 100% !important;
+    overflow: hidden !important;
   }
 
   .home2-banner-section .video-area video {
@@ -223,20 +225,22 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 
   .home2-banner-section .banner-wrapper-wrap {
     position: relative !important;
+    top: auto !important;
+    transform: none !important;
     z-index: 2;
     width: 100%;
     padding: 0 clamp(32px, 5vw, 72px) !important;
   }
 
   .alesstec-hero-form-card {
-    margin-top: 0;
+    margin-top: 12px;
   }
 
   .alesstec-hero-form-card:hover,
   .alesstec-hero-form-card:focus-within {
-    transform: scale(1.06);
+    transform: translateY(-4px) scale(1.025);
     border-color: #fbc014;
-    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.6),
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55),
       0 0 0 2px rgba(251, 192, 20, 0.45);
     z-index: 5;
   }
@@ -458,7 +462,7 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   }
 
   .home2-banner-section .banner-wrapper {
-    padding-top: 108px !important;
+    padding-top: 125px !important;
     padding-bottom: 48px !important;
     gap: 24px;
   }
@@ -591,5 +595,74 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   .primary-btn1 {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* Ajustes de presentación para FAQ nativo (.home5-faq-section) */
+.home5-faq-section .faq-section-area {
+  background-color: #f4f7fd;
+  border: 1px solid rgba(21, 52, 204, 0.08);
+  padding: 72px 24px;
+}
+
+.home5-faq-section .alesstec-faq-title {
+  display: block;
+}
+
+.home5-faq-section .alesstec-faq-title h2 {
+  margin-bottom: 16px;
+}
+
+.home5-faq-section .alesstec-faq-title p {
+  margin-bottom: 28px;
+}
+
+.home5-faq-section .alesstec-faq-cta {
+  margin-top: 8px;
+}
+
+.home5-faq-section .faq-wrap.two {
+  max-width: 100%;
+}
+
+.home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion-header .accordion-button {
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 600;
+  gap: 16px;
+  background: transparent;
+}
+
+.home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion-header .accordion-button:not(.collapsed) {
+  font-size: 18px;
+  color: #1534cc;
+}
+
+.home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion-header .accordion-button::after,
+.home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion-header .accordion-button:not(.collapsed)::after {
+  width: auto;
+  height: auto;
+  transform: none !important;
+  font-size: 18px;
+}
+
+.home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion-body {
+  padding: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body.dark .home5-faq-section .faq-section-area {
+  background-color: #10172d;
+  border-color: rgba(118, 175, 255, 0.14);
+}
+
+body.dark .home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion-header .accordion-button:not(.collapsed) {
+  color: #8bc2ff;
+}
+
+@media (max-width: 767px) {
+  .home5-faq-section .faq-section-area {
+    padding: 48px 14px;
   }
 }
