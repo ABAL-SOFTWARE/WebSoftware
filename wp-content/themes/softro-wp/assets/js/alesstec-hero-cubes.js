@@ -308,4 +308,16 @@
   } else {
     boot();
   }
+
+  // Re-inicializar si Elementor re-renderiza el widget en vivo dentro del editor
+  window.addEventListener('elementor/frontend/init', function () {
+    if (window.elementorFrontend && window.elementorFrontend.hooks) {
+      window.elementorFrontend.hooks.addAction('frontend/element_ready/softro_hero.default', function ($scope) {
+        var canvas = $scope && $scope[0] ? $scope[0].querySelector('.alesstec-hero-3d-canvas[data-hero-3d]') : null;
+        if (canvas) {
+          initHeroWebGL(canvas);
+        }
+      });
+    }
+  });
 })();

@@ -666,3 +666,177 @@ body.dark .home5-faq-section .faq-wrap.two .accordion .accordion-item .accordion
     padding: 48px 14px;
   }
 }
+
+/* Mejora de diseño para sección de beneficios (.our-service-section.style-2) */
+.our-service-section.style-2 .section-title.three .left-content > span {
+  border-color: rgba(21, 52, 204, 0.24);
+  background: rgba(21, 52, 204, 0.06);
+  color: #1534cc;
+  padding: 5px 12px;
+}
+
+.our-service-section.style-2 .service-card.style-2 {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 26px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid rgba(21, 52, 204, 0.1);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease, background-color 0.32s ease;
+}
+
+.our-service-section.style-2 .service-card.style-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1534cc 0%, #3b82f6 100%);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.our-service-section.style-2 .service-card.style-2:hover {
+  background-color: #f4f7fd;
+  border-color: rgba(21, 52, 204, 0.26);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(21, 52, 204, 0.1);
+}
+
+.our-service-section.style-2 .service-card.style-2:hover::before {
+  opacity: 1;
+}
+
+.our-service-section.style-2 .service-card.style-2 .service-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.our-service-section.style-2 .service-card.style-2 .icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(21, 52, 204, 0.08);
+  border: 1px solid rgba(21, 52, 204, 0.14);
+  color: #1534cc;
+  margin-bottom: 24px;
+  transition: background-color 0.32s ease, color 0.32s ease, border-color 0.32s ease, transform 0.32s ease;
+}
+
+.our-service-section.style-2 .service-card.style-2 .icon svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  transition: transform 0.32s ease;
+}
+
+.our-service-section.style-2 .service-card.style-2 .icon svg[fill="none"] {
+  fill: none !important;
+  stroke: currentColor;
+}
+
+.our-service-section.style-2 .service-card.style-2:hover .icon {
+  background: #1534cc;
+  border-color: #1534cc;
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.our-service-section.style-2 .service-card.style-2:hover .icon svg {
+  animation: none;
+  transform: scale(1.04);
+}
+
+.our-service-section.style-2 .service-card.style-2 .service-card-content h2,
+.our-service-section.style-2 .service-card.style-2 .service-card-content h3 {
+  max-width: 100%;
+  font-size: 21px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.our-service-section.style-2 .service-card.style-2 .service-card-content h2 a,
+.our-service-section.style-2 .service-card.style-2 .service-card-content h3 a {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.our-service-section.style-2 .service-card.style-2 .service-card-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #526077;
+  margin-bottom: 24px;
+}
+
+.our-service-section.style-2 .service-card.style-2 .service-card-content .view-details-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1534cc;
+}
+
+.our-service-section.style-2 .service-card.style-2 .service-card-content .view-details-btn .arrow {
+  fill: currentColor;
+  width: 18px;
+  height: 18px;
+}
+
+body.dark .our-service-section.style-2 .section-title.three .left-content > span {
+  border-color: rgba(139, 194, 255, 0.3);
+  background: rgba(139, 194, 255, 0.1);
+  color: #8bc2ff;
+}
+
+body.dark .our-service-section.style-2 .service-card.style-2 {
+  background-color: #10172d;
+  border-color: rgba(118, 175, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+body.dark .our-service-section.style-2 .service-card.style-2:hover {
+  background-color: #151f3d;
+  border-color: rgba(118, 175, 255, 0.36);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+}
+
+body.dark .our-service-section.style-2 .service-card.style-2 .icon {
+  background: rgba(118, 175, 255, 0.12);
+  border-color: rgba(118, 175, 255, 0.22);
+  color: #8bc2ff;
+}
+
+body.dark .our-service-section.style-2 .service-card.style-2:hover .icon {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+body.dark .our-service-section.style-2 .service-card.style-2 .service-card-content p {
+  color: #a8b3cf;
+}
+
+body.dark .our-service-section.style-2 .service-card.style-2 .service-card-content .view-details-btn {
+  color: #8bc2ff;
+}
+
+@media (max-width: 767px) {
+  .our-service-section.style-2 .service-card.style-2 {
+    padding: 24px 20px;
+  }
+}

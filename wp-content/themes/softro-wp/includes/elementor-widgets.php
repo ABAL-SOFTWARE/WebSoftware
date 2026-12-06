@@ -357,9 +357,11 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                     <div class="row">
                         <div class="col-lg-12 mb-70">
                             <div class="section-title three">
-                                                                    <span><?php echo esc_html($s['subtitle']); ?></span>
-                                                                                                    <h2 class="text-anim"><?php echo esc_html($s['title']); ?></h2>
-                                                                <div class="right-content">
+                                <div class="left-content">
+                                    <span><?php echo esc_html($s['subtitle']); ?></span>
+                                    <h2 class="text-anim"><?php echo esc_html($s['title']); ?></h2>
+                                </div>
+                                <div class="right-content">
                                                                             <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
                                                                                 <a href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>" class="view-more-btn" >
             <?php echo esc_html($s['btn_text']); ?>                    <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
