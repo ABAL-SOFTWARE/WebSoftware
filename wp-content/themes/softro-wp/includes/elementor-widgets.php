@@ -8,6 +8,103 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!defined('SOFTRO_WIDGETS_LOADED')) {
+    define('SOFTRO_WIDGETS_LOADED', true);
+}
+
+if (!function_exists('softro_output_schema_jsonld')) {
+    function softro_output_schema_jsonld() {
+        if (is_admin()) {
+            return;
+        }
+        $is_softro_theme = (get_template() === 'softro-wp');
+        $uses_widgets = function_exists('softro_ew_page_uses_widgets') && softro_ew_page_uses_widgets();
+        if (!$is_softro_theme && !$uses_widgets) {
+            return;
+        }
+        $site_url = home_url('/');
+        $logo_url = trailingslashit(get_theme_root_uri()) . 'softro-wp/assets/alesstec/favicon.png';
+        $graph = [
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                [
+                    '@type'       => 'Organization',
+                    '@id'         => $site_url . '#organization',
+                    'name'        => 'Alesstec',
+                    'url'         => $site_url,
+                    'logo'        => $logo_url,
+                    'email'       => 'contacto@alesstec.com',
+                    'areaServed'  => 'PE',
+                    'contactPoint' => [
+                        '@type'       => 'ContactPoint',
+                        'telephone'   => '+51-986-713-925',
+                        'contactType' => 'sales',
+                        'areaServed'  => 'PE',
+                        'availableLanguage' => ['Spanish'],
+                    ],
+                ],
+                [
+                    '@type'       => 'Service',
+                    'name'        => 'Desarrollo de Software a Medida',
+                    'serviceType' => 'Desarrollo de Software Empresarial, ERP, Automatización e Integraciones API',
+                    'provider'    => ['@id' => $site_url . '#organization'],
+                    'areaServed'  => [
+                        '@type' => 'Country',
+                        'name'  => 'Perú',
+                    ],
+                    'description' => 'Sistemas ERP, automatización de procesos, aplicaciones web a medida e integraciones con SUNAT, pasarelas de pago y CRMs.',
+                ],
+            ],
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+    }
+    add_action('wp_head', 'softro_output_schema_jsonld', 20);
+}
+
+if (!function_exists('softro_output_ga4_tracking')) {
+    function softro_output_ga4_tracking() {
+        if (is_admin()) {
+            return;
+        }
+        $is_softro_theme = (get_template() === 'softro-wp');
+        $uses_widgets = function_exists('softro_ew_page_uses_widgets') && softro_ew_page_uses_widgets();
+        if (!$is_softro_theme && !$uses_widgets) {
+            return;
+        }
+        ?>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        window.alesstecTrackGA4 = window.alesstecTrackGA4 || function(eventName, params) {
+            var payload = Object.assign({ page_path: window.location.pathname }, params || {});
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, payload);
+            }
+            window.dataLayer.push(Object.assign({ event: eventName }, payload));
+        };
+        document.addEventListener('click', function(ev) {
+            var link = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
+            if (link) {
+                var sec = link.closest('.home2-banner-section, .home2-footer-top-section, .home5-faq-section, .our-service-section, .case-study-section, .home2-our-work-section, header, footer');
+                window.alesstecTrackGA4('whatsapp_click', {
+                    link_url: link.href,
+                    link_text: (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+                    section: sec ? sec.className.split(' ')[0] : 'landing'
+                });
+                return;
+            }
+            var faqBtn = ev.target && ev.target.closest ? ev.target.closest('.home5-faq-section .accordion-button') : null;
+            if (faqBtn && faqBtn.classList.contains('collapsed')) {
+                window.alesstecTrackGA4('faq_open', {
+                    question: (faqBtn.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120)
+                });
+            }
+        });
+        </script>
+        <?php
+    }
+    add_action('wp_footer', 'softro_output_ga4_tracking', 30);
+}
+
 add_action('elementor/elements/categories_registered', function ($elements_manager) {
     $elements_manager->add_category('softro-widgets', [
         'title' => __('Alesstec Software', 'softro-wp'),
@@ -16,13 +113,48 @@ add_action('elementor/elements/categories_registered', function ($elements_manag
 });
 
 add_action('elementor/widgets/register', function ($widgets_manager) {
-    if (!class_exists('\Elementor\Widget_Base')) {
+    if (!class_exists('\Elementor\Widget_Base') || class_exists('Softro_Base_Widget')) {
         return;
     }
 
     abstract class Softro_Base_Widget extends \Elementor\Widget_Base {
         public function get_categories() {
             return ['softro-widgets'];
+        }
+
+        protected function resolve_media($url, $fallback = '') {
+            $u = is_string($url) ? trim($url) : '';
+            if ($u === '' || strpos($u, 'elementor/assets/images/placeholder.png') !== false) {
+                $u = $fallback;
+            }
+            if ($u !== '' && strpos($u, '/wp-content/themes/softro-wp/') === 0) {
+                $u = trailingslashit(get_theme_root_uri()) . 'softro-wp/' . substr($u, strlen('/wp-content/themes/softro-wp/'));
+            }
+            return $u;
+        }
+
+        protected function img_attrs($url, $lazy = true) {
+            static $dim_cache = [];
+            $attrs = 'decoding="async"';
+            if ($lazy) {
+                $attrs .= ' loading="lazy"';
+            }
+            $u = is_string($url) ? trim($url) : '';
+            $marker = '/wp-content/themes/softro-wp/';
+            $pos = strpos($u, $marker);
+            if ($pos !== false) {
+                $rel = strtok(substr($u, $pos + strlen($marker)), '?#');
+                if (!isset($dim_cache[$rel])) {
+                    $path = trailingslashit(get_theme_root()) . 'softro-wp/' . $rel;
+                    $dim_cache[$rel] = (is_file($path) && strtolower(pathinfo($path, PATHINFO_EXTENSION)) !== 'svg')
+                        ? @getimagesize($path)
+                        : false;
+                }
+                if (!empty($dim_cache[$rel][0]) && !empty($dim_cache[$rel][1])) {
+                    $attrs .= ' width="' . (int) $dim_cache[$rel][0] . '" height="' . (int) $dim_cache[$rel][1] . '"';
+                }
+            }
+            return $attrs;
         }
 
         protected function add_style_controls($title_sel = 'h1, h2, h3', $text_sel = 'p, span', $bg_sel = '> div') {
@@ -98,6 +230,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $this->add_control('form_title', ['label' => __('Título Formulario', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Escríbanos:']);
             $this->add_control('form_btn_text', ['label' => __('Texto Botón Formulario', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Solicite Su Asesoría Gratuita']);
             $this->add_control('form_whatsapp', ['label' => __('WhatsApp Destino (solo dígitos)', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '51986713925']);
+            $this->add_control('form_cf7_id', ['label' => __('ID Contact Form 7 (opcional)', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '6']);
             $this->end_controls_section();
             $this->add_style_controls('h1, .alesstec-hero-form-card h3', 'p, span');
         }
@@ -112,6 +245,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $form_title = !empty($s['form_title']) ? $s['form_title'] : 'Escríbanos:';
             $form_btn = !empty($s['form_btn_text']) ? $s['form_btn_text'] : 'Solicite Su Asesoría Gratuita';
             $wa_num = !empty($s['form_whatsapp']) ? preg_replace('/\D+/', '', $s['form_whatsapp']) : '51986713925';
+            $cf7_id = !empty($s['form_cf7_id']) ? preg_replace('/\D+/', '', $s['form_cf7_id']) : '6';
             ?>
             <div class="home2-banner-section global-style">
                 <div class="video-area" style="position:absolute;inset:0;width:100%;height:100%;background:#000;">
@@ -135,7 +269,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                 <div class="alesstec-hero-form-head">
                                     <h3><?php echo esc_html($form_title); ?></h3>
                                 </div>
-                                <form class="alesstec-hero-form" data-wa="<?php echo esc_attr($wa_num); ?>" data-ajax="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" onsubmit="return window.alesstecHeroSubmit(this, event);">
+                                <form class="alesstec-hero-form" data-wa="<?php echo esc_attr($wa_num); ?>" data-cf7="<?php echo esc_attr($cf7_id); ?>" data-rest="<?php echo esc_url(rest_url('contact-form-7/v1/contact-forms/')); ?>" data-ajax="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" onsubmit="return window.alesstecHeroSubmit(this, event);">
                                     <div class="alesstec-field-group">
                                         <label for="alesstec-nombre">Nombre Completo:</label>
                                         <input id="alesstec-nombre" type="text" name="nombre" placeholder="Ingrese su nombre y apellido" required>
@@ -213,8 +347,38 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                 if (btn) btn.disabled = true;
 
                 var ok = await window.alesstecCheckEmail(correoInput);
+                if (!ok) {
+                    if (btn) btn.disabled = false;
+                    return false;
+                }
+
+                var cf7Id = (form.getAttribute('data-cf7') || '').trim();
+                var restBase = form.getAttribute('data-rest') || '/wp-json/contact-form-7/v1/contact-forms/';
+                if (cf7Id) {
+                    status.textContent = 'Enviando solicitud...';
+                    try {
+                        var fd = new FormData();
+                        fd.append('_wpcf7', cf7Id);
+                        fd.append('_wpcf7_unit_tag', 'wpcf7-f' + cf7Id + '-o1');
+                        fd.append('full-name', nombre);
+                        fd.append('your-email', correo);
+                        fd.append('your-phone', telefono);
+                        fd.append('your-message', 'Solicitud de asesoría gratuita desde landing Desarrollo de Software.');
+                        if (window.grecaptcha && window.wpcf7_recaptcha && window.wpcf7_recaptcha.sitekey) {
+                            var token = await window.grecaptcha.execute(window.wpcf7_recaptcha.sitekey, { action: 'contactform' });
+                            fd.append('_wpcf7_recaptcha_response', token);
+                        }
+                        await fetch(restBase + cf7Id + '/feedback', { method: 'POST', body: fd });
+                    } catch (err) {}
+                }
                 if (btn) btn.disabled = false;
-                if (!ok) return false;
+
+                if (typeof window.alesstecTrackGA4 === 'function') {
+                    window.alesstecTrackGA4('generate_lead', {
+                        method: cf7Id ? 'hero_form_cf7_whatsapp' : 'hero_form_whatsapp',
+                        form_id: cf7Id || 'hero'
+                    });
+                }
 
                 var text = 'Hola Alesstec, soy ' + nombre + ' (' + correo + (telefono ? ' / Tel: ' + telefono : '') + '). Quisiera solicitar una asesoría gratuita.';
                 status.textContent = '¡Listo! Abriendo WhatsApp con tu solicitud...';
@@ -340,6 +504,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $this->add_control('btn_text', ['label' => 'Texto botón', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Cotizar Ahora']);
             $rep = new \Elementor\Repeater();
             $rep->add_control('icon', ['label' => 'Ícono (SVG)', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><path d="M48.1158 26.5422L44.2675 17.1029C44.1223 16.8125 43.9044 16.6672 43.614 16.6672H40.0561V15.215C40.0561 14.852 39.8383 14.5615 39.4752 14.4889L37.0065 14.0533C36.716 13.0367 36.353 12.0928 35.8447 11.2215L37.2969 9.11579C37.5147 8.82535 37.4421 8.4623 37.2243 8.17186L34.0295 4.9044C33.8116 4.68657 33.376 4.61396 33.0855 4.83179L30.9798 6.28399C30.1085 5.77572 29.1646 5.41267 28.148 5.12223L27.7124 2.58088C27.6398 2.21783 27.3493 2 26.9863 2H22.4118C22.0488 2 21.7584 2.21783 21.6857 2.58088L21.2501 5.12223C20.2335 5.34006 19.2896 5.70311 18.3457 6.21138L16.24 4.75918C15.9496 4.54135 15.5865 4.61396 15.2961 4.83179L12.0286 8.02664C11.8108 8.24447 11.7382 8.68013 11.956 8.97057L13.4082 11.0763C12.8999 11.9476 12.4643 12.8915 12.1738 13.908L9.63248 14.3437C9.26943 14.4163 9.0516 14.7068 9.0516 15.0698V16.7398H5.56631C5.27587 16.7398 4.98543 16.8851 4.91282 17.1755L1.06449 26.5422C0.84666 27.0505 1.20971 27.5587 1.71798 27.5587H5.34848V43.7508C5.34848 46.2195 7.38157 48.18 9.7777 48.18H39.4026C41.8713 48.18 43.8318 46.1469 43.8318 43.7508V27.5587H47.4623C47.9706 27.5587 48.3336 27.0505 48.1158 26.5422ZM17.91 16.4494C18.4183 13.1819 21.1775 10.7132 24.5902 10.7132C28.0028 10.7132 30.762 13.1819 31.2703 16.4494H17.91ZM10.5764 15.6507L12.9725 15.215C13.263 15.1424 13.4808 14.9246 13.5534 14.7068C13.8439 13.545 14.2795 12.4558 14.933 11.4393C15.0782 11.2215 15.0782 10.8584 14.933 10.6406L13.5534 8.68013L15.9496 6.28399L17.91 7.66359C18.1279 7.8088 18.4183 7.8088 18.7087 7.66359C19.7253 7.01009 20.887 6.57443 21.9762 6.3566C22.2666 6.28399 22.4845 6.06616 22.5571 5.77572L22.9927 3.37959H26.3328L26.7685 5.84833C26.8411 6.13877 27.0589 6.3566 27.3493 6.42921C28.5111 6.71965 29.6002 7.15531 30.6168 7.8088C30.8346 7.95403 31.1977 7.95403 31.4155 7.8088L33.376 6.42921L35.7721 8.82535L34.3925 10.7858C34.2473 11.0036 34.2473 11.3667 34.3925 11.5845C35.046 12.6011 35.4817 13.7628 35.6995 14.852C35.7721 15.1424 35.9899 15.3603 36.2804 15.4329L38.6765 15.8685V16.4494H32.7951C32.2868 12.3832 28.8741 9.26101 24.6628 9.26101C20.4514 9.26101 17.0387 12.3832 16.5304 16.4494H10.649L10.5764 15.6507ZM42.3796 43.7508C42.3796 45.4208 41 46.7278 39.4026 46.7278H9.7777C8.10767 46.7278 6.80068 45.3482 6.80068 43.7508V27.5587H42.4522V43.7508H42.3796ZM2.80713 26.1065L6.07458 18.1194H43.1783L46.4458 26.1065H2.80713Z"></path><path d="M21.105 39.0312L19.6528 43.6056C19.5802 43.896 19.6528 44.2591 19.9432 44.4043C20.2337 44.6221 20.5241 44.6221 20.8146 44.4043L24.6629 41.5725L28.5112 44.4043C28.7291 44.6221 29.0921 44.6221 29.3826 44.4043C29.673 44.1865 29.7456 43.896 29.673 43.6056L28.2208 39.0312L32.0691 36.1994C32.3596 35.9815 32.4322 35.6911 32.3596 35.4007C32.287 35.1102 31.9965 34.8924 31.6335 34.8924H26.7686L25.3164 30.318C25.2438 30.0275 24.9533 29.8097 24.5903 29.8097C24.2998 29.8097 24.0094 30.0275 23.8642 30.318L22.412 34.8924H17.6197C17.3293 34.8924 17.0388 35.1102 16.8936 35.4007C16.821 35.6911 16.8936 36.0542 17.1841 36.1994L21.105 39.0312ZM22.9203 36.3446C23.2107 36.3446 23.5011 36.1268 23.6464 35.8363L24.5903 32.9319L25.5342 35.8363C25.6068 36.1268 25.8973 36.3446 26.2603 36.3446H29.3099L26.8412 38.1599C26.5508 38.3777 26.4781 38.6681 26.5508 38.9586L27.4947 41.863L25.0259 40.0477C24.8807 39.9751 24.7355 39.9025 24.5903 39.9025C24.4451 39.9025 24.2998 39.9751 24.1546 40.0477L21.6859 41.863L22.6298 38.9586C22.7024 38.6681 22.6298 38.3051 22.3394 38.1599L19.8706 36.3446H22.9203Z"></path></svg>']);
+            $rep->add_control('badge', ['label' => 'Etiqueta / KPI', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '']);
             $rep->add_control('title', ['label' => 'Título', 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Software a Medida']);
             $rep->add_control('url', ['label' => 'Enlace', 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => 'https://wa.me/51986713925?text=Hola,%20quisiera%20cotizar%20un%20proyecto%20de%20desarrollo%20de%20software.']]);
             $rep->add_control('desc', ['label' => 'Descripción', 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Sistemas ERP, CRM y de gestión operativa adaptados exactamente a tu flujo de negocio.']);
@@ -351,50 +516,72 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $items = (array) ($s['items'] ?? []);
+            $default_badges = ['-70% tiempo', '0% errores', 'Tiempo real', 'Sin límites'];
             ?>
 <div class="our-service-section style-2">
-            <div class="container">
-                                    <div class="row">
-                        <div class="col-lg-12 mb-70">
-                            <div class="section-title three">
-                                <div class="left-content">
-                                    <span><?php echo esc_html($s['subtitle']); ?></span>
-                                    <h2 class="text-anim"><?php echo esc_html($s['title']); ?></h2>
+    <div class="container">
+        <div class="benefits-surface">
+            <div class="row">
+                <div class="col-lg-12 mb-60">
+                    <div class="section-title three">
+                        <div class="left-content">
+                            <span><?php echo esc_html($s['subtitle']); ?></span>
+                            <h2 class="text-anim"><?php echo esc_html($s['title']); ?></h2>
+                        </div>
+                        <div class="right-content">
+                            <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
+                            <a href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>" class="view-more-btn">
+                                <?php echo esc_html($s['btn_text']); ?>
+                                <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <g>
+                                        <path d="M6.36416 4.94971C6.37964 5.45636 8.04642 6.14449 8.42737 6.15336L12.6752 6.15336L4.95937 13.8691C4.68614 14.1424 4.68613 14.5854 4.95937 14.8586C5.23261 15.1319 5.67561 15.1319 5.94884 14.8586L13.6646 7.14283L13.6646 11.3906C13.6647 11.777 14.4631 13.4349 14.8494 13.435C15.2358 13.4349 15.0638 11.777 15.0638 11.3906L15.0638 5.45375C15.0637 5.06741 14.7506 4.75424 14.3642 4.75416L8.42738 4.75416C8.0235 4.75908 6.35447 4.48628 6.36416 4.94971Z"></path>
+                                    </g>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row gx-xxl-4 gx-lg-3 g-4 gy-4">
+                <?php foreach ($items as $i => $item):
+                    $badge = trim((string) ($item['badge'] ?? ''));
+                    if ($badge === '' && isset($default_badges[$i])) {
+                        $badge = $default_badges[$i];
+                    }
+                    $step_num = str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
+                ?><div class="col-xl-3 col-lg-6 col-sm-6 fade_anim" data-delay="0.<?php echo ($i % 4) + 1; ?>">
+                    <div class="service-card style-2">
+                        <div class="service-card-content">
+                            <div class="service-card-top">
+                                <div class="icon">
+                                    <?php echo $item['icon']; ?>
                                 </div>
-                                <div class="right-content">
-                                                                            <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
-                                                                                <a href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>" class="view-more-btn" >
-            <?php echo esc_html($s['btn_text']); ?>                    <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <g>
-                <path d="M6.36416 4.94971C6.37964 5.45636 8.04642 6.14449 8.42737 6.15336L12.6752 6.15336L4.95937 13.8691C4.68614 14.1424 4.68613 14.5854 4.95937 14.8586C5.23261 15.1319 5.67561 15.1319 5.94884 14.8586L13.6646 7.14283L13.6646 11.3906C13.6647 11.777 14.4631 13.4349 14.8494 13.435C15.2358 13.4349 15.0638 11.777 15.0638 11.3906L15.0638 5.45375C15.0637 5.06741 14.7506 4.75424 14.3642 4.75416L8.42738 4.75416C8.0235 4.75908 6.35447 4.48628 6.36416 4.94971Z"></path>
-            </g>
-        </svg>
-        </a>
-                                    </div>
+                                <div class="service-card-meta">
+                                    <?php if ($badge !== ''): ?>
+                                        <span class="benefit-badge"><?php echo esc_html($badge); ?></span>
+                                    <?php endif; ?>
+                                    <span class="benefit-index"><?php echo esc_html($step_num); ?></span>
+                                </div>
+                            </div>
+                            <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title']); ?></a></h3>
+                            <p><?php echo esc_html($item['desc']); ?></p>
+                            <div class="service-card-footer">
+                                <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
+                                    <?php echo esc_html($item['btn_text']); ?>
+                                    <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <g>
+                                            <path d="M6.36416 4.94971C6.37964 5.45636 8.04642 6.14449 8.42737 6.15336L12.6752 6.15336L4.95937 13.8691C4.68614 14.1424 4.68613 14.5854 4.95937 14.8586C5.23261 15.1319 5.67561 15.1319 5.94884 14.8586L13.6646 7.14283L13.6646 11.3906C13.6647 11.777 14.4631 13.4349 14.8494 13.435C15.2358 13.4349 15.0638 11.777 15.0638 11.3906L15.0638 5.45375C15.0637 5.06741 14.7506 4.75424 14.3642 4.75416L8.42738 4.75416C8.0235 4.75908 6.35447 4.48628 6.36416 4.94971Z"></path>
+                                        </g>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
                     </div>
-                                                    <div class="row gx-xxl-4 gx-lg-3 g-4 gy-sm-5 gy-4">
-                                                    <?php foreach ($items as $i => $item): ?><div class="col-xl-3 col-lg-4 col-sm-6 fade_anim" data-delay="0.<?php echo ($i % 4) + 1; ?>">
-                                <div class="service-card style-2">
-                                    <div class="service-card-content">
-                                                <div class="icon">
-            <?php echo $item['icon']; ?>        </div>
-                                                                                        <h2><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title']); ?></a></h2>
-                                                                                                                            <p><?php echo esc_html($item['desc']); ?></p>
-                                                                                        <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn" >
-            <?php echo esc_html($item['btn_text']); ?>                    <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <g>
-                <path d="M6.36416 4.94971C6.37964 5.45636 8.04642 6.14449 8.42737 6.15336L12.6752 6.15336L4.95937 13.8691C4.68614 14.1424 4.68613 14.5854 4.95937 14.8586C5.23261 15.1319 5.67561 15.1319 5.94884 14.8586L13.6646 7.14283L13.6646 11.3906C13.6647 11.777 14.4631 13.4349 14.8494 13.435C15.2358 13.4349 15.0638 11.777 15.0638 11.3906L15.0638 5.45375C15.0637 5.06741 14.7506 4.75424 14.3642 4.75416L8.42738 4.75416C8.0235 4.75908 6.35447 4.48628 6.36416 4.94971Z"></path>
-            </g>
-        </svg>
-        </a>
-                                        </div>
-                                </div>
-                            </div><?php endforeach; ?>
-                                            </div>
-                            </div>
+                </div><?php endforeach; ?>
+            </div>
         </div>
+    </div>
+</div>
             <?php
         }
     }
@@ -613,21 +800,23 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $logos = (array)$s['logos'];
+            $default_logos = $this->get_controls('logos')['default'] ?? [];
             ?>
             <div class="partner-section">
                 <div class="container">
                     <div class="partner-title text-center wow animate fadeInDown" data-wow-delay="200ms" data-wow-duration="1500ms">
-                        <h3><?php echo esc_html($s['title']); ?></h3>
+                        <h2><?php echo esc_html($s['title']); ?></h2>
                     </div>
                     <div class="partner-wrap">
                         <div class="marquee">
                             <?php for ($g = 0; $g < 2; $g++): ?>
                             <div class="marquee__group" <?php echo $g === 1 ? 'aria-hidden="true"' : ''; ?>>
-                                <?php foreach ($logos as $l):
+                                <?php foreach ($logos as $i => $l):
                                     $u = !empty($l['url']['url']) ? $l['url']['url'] : '#';
-                                    $img = !empty($l['logo']['url']) ? $l['logo']['url'] : '';
+                                    $fb = $default_logos[$i]['logo']['url'] ?? ($default_logos[0]['logo']['url'] ?? '');
+                                    $img = $this->resolve_media($l['logo']['url'] ?? '', $fb);
                                 ?>
-                                <a href="<?php echo esc_url($u); ?>"><img decoding="async" src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($l['alt']); ?>" style="max-height:48px;width:auto;object-fit:contain;"></a>
+                                <a href="<?php echo esc_url($u); ?>"><img <?php echo $this->img_attrs($img); ?> src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($l['alt']); ?>" style="max-height:48px;width:auto;object-fit:contain;"></a>
                                 <?php endforeach; ?>
                             </div>
                             <?php endfor; ?>
@@ -769,16 +958,21 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                     <div class="testimonial-slider-area">
                         <div class="swiper home2-testimonial-slider">
                             <div class="swiper-wrapper">
-                                <?php foreach ($items as $i => $item):
+                                <?php $default_items = $this->get_controls('items')['default'] ?? [];
+                                foreach ($items as $i => $item):
                                     $item_rating = isset($item['rating']) && $item['rating'] !== '' ? (float) $item['rating'] : 4.5;
                                     $item_name = $item['name'] ?? '';
+                                    $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
+                                    $t_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
+                                    $t_logo_light = $this->resolve_media($item['logo_light']['url'] ?? '', $def_item['logo_light']['url'] ?? '');
+                                    $t_logo_dark = $this->resolve_media($item['logo_dark']['url'] ?? '', $def_item['logo_dark']['url'] ?? '');
                                 ?><div class="swiper-slide">
                                         <div class="testimonial-card2">
                                             <div class="row gy-4">
                                                 <div class="col-lg-4 col-md-7">
                                                     <div class="testimonial-img-wrap">
                                                         <div class="testimonial-img">
-                                                            <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>">
+                                                            <img <?php echo $this->img_attrs($t_img); ?> src="<?php echo esc_url($t_img); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>">
                                                             <div class="shape-area">
                                                                 <span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span><span class="single-shape"></span>
                                                             </div>
@@ -788,8 +982,8 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                                 <div class="col-lg-8">
                                                     <div class="testimonial-content-wrap">
                                                         <div class="company-logo">
-                                                            <img decoding="async" class="light" src="<?php echo esc_url($item['logo_light']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>">
-                                                            <img decoding="async" src="<?php echo esc_url($item['logo_dark']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>" class="dark">
+                                                            <img <?php echo $this->img_attrs($t_logo_light); ?> class="light" src="<?php echo esc_url($t_logo_light); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>">
+                                                            <img <?php echo $this->img_attrs($t_logo_dark); ?> src="<?php echo esc_url($t_logo_dark); ?>" alt="<?php echo esc_attr($item_name ?: 'image'); ?>" class="dark">
                                                         </div>
                                                         <div class="testimonial-content">
                                                             <ul class="rating-area">
@@ -871,83 +1065,85 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $items = (array) ($s['items'] ?? []);
+            $col_class = (count($items) === 4) ? 'col-lg-6 col-md-6' : 'col-lg-4 col-md-6';
+            $default_items = $this->get_controls('items')['default'] ?? [];
+            $disp_url = $this->resolve_media('/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png');
+            $arrow_svg = '<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.36416 4.94965C6.37964 5.4563 8.04642 6.14443 8.42737 6.1533L12.6752 6.1533L4.95937 13.8691C4.68614 14.1423 4.68613 14.5853 4.95937 14.8586C5.23261 15.1318 5.67561 15.1318 5.94884 14.8586L13.6646 7.14277L13.6646 11.3906C13.6647 11.7769 14.4631 13.4349 14.8494 13.4349C15.2358 13.4349 15.0638 11.7769 15.0638 11.3905L15.0638 5.45369C15.0637 5.06735 14.7506 4.75418 14.3642 4.7541L8.42738 4.7541C8.0235 4.75902 6.35447 4.48622 6.36416 4.94965Z" /></g></svg>';
             ?>
 <div class="case-study-section style-2">
-            <div class="container">
-                                    <div class="row">
-                        <div class="col-lg-12 mb-60">
-                            <div class="section-title three">
-                                <div class="left-content">
-                                                                            <span><?php echo esc_html($s['subtitle']); ?></span>
-                                    
-                                                                            <h2 class="text-anim"><?php echo esc_html($s['title']); ?></h2>
-                                                                    </div>
-
-                                                                    <div class="right-content">
-                                                                                    <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
-                                        
-                                                                                    <a class="view-more-btn"  href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>">
-                                                <?php echo esc_html($s['btn_text']); ?>                                                <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.36416 4.94965C6.37964 5.4563 8.04642 6.14443 8.42737 6.1533L12.6752 6.1533L4.95937 13.8691C4.68614 14.1423 4.68613 14.5853 4.95937 14.8586C5.23261 15.1318 5.67561 15.1318 5.94884 14.8586L13.6646 7.14277L13.6646 11.3906C13.6647 11.7769 14.4631 13.4349 14.8494 13.4349C15.2358 13.4349 15.0638 11.7769 15.0638 11.3905L15.0638 5.45369C15.0637 5.06735 14.7506 4.75418 14.3642 4.7541L8.42738 4.7541C8.0235 4.75902 6.35447 4.48622 6.36416 4.94965Z" /></g></svg>                                            </a>
-                                                                            </div>
-                                                            </div>
-                        </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 mb-60">
+                <div class="section-title three">
+                    <div class="left-content">
+                        <span><?php echo esc_html($s['subtitle'] ?? ''); ?></span>
+                        <h2 class="text-anim"><?php echo esc_html($s['title'] ?? ''); ?></h2>
                     </div>
-                
-                <div class="row gy-4">
-                                                                        <?php foreach ($items as $i => $item): ?><div class="col-lg-4 col-md-6 fade_anim" data-delay=".<?php echo $i + 1; ?>" data-duration="2" data-ease="bounce">
-                                <div class="case-study-card style-2">
-                                    <div class="case-study-img-wrap">
-                                        <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
-                                            <div class="shape-hover-img" data-displacement="/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png" data-intensity="0.6" data-speedin="1" data-speedout="1">
-                                                <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item['title']); ?>">
-                                            </div>
-                                        </a>
-
-                                                                                    <div class="batch">
-                                                <span><?php echo esc_html($item['badge']); ?></span>
-                                            </div>
-                                                                            </div>
-
-                                    <div class="case-study-content">
-                                                                                    <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title']); ?></a></h3>
-                                        
-                                                                                    <p><?php echo esc_html($item['desc']); ?></p>
-                                        
-                                                                                    <ul>
-                                                                                                    <li>
-                                                        <div class="counter-content">
-                                                            <div class="number">
-                                                                
-                                                                                                                                    <h2 class="counter"><?php echo esc_html($item['m1_num']); ?></h2>
-                                                                
-                                                                                                                                    <span><?php echo esc_html($item['m1_suf']); ?></span>
-                                                                                                                            </div>
-
-                                                                                                                            <p><?php echo esc_html($item['m1_lbl']); ?></p>
-                                                                                                                    </div>
-                                                    </li>
-                                                                                                    <li>
-                                                        <div class="counter-content">
-                                                            <div class="number">
-                                                                
-                                                                                                                                    <h2 class="counter"><?php echo esc_html($item['m2_num']); ?></h2>
-                                                                
-                                                                                                                                    <span><?php echo esc_html($item['m2_suf']); ?></span>
-                                                                                                                            </div>
-
-                                                                                                                            <p><?php echo esc_html($item['m2_lbl']); ?></p>
-                                                                                                                    </div>
-                                                    </li>
-                                                                                            </ul>
-                                        
-                                                                                    <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
-                                                <?php echo esc_html($item['btn_text']); ?>                                                <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.36416 4.94965C6.37964 5.4563 8.04642 6.14443 8.42737 6.1533L12.6752 6.1533L4.95937 13.8691C4.68614 14.1423 4.68613 14.5853 4.95937 14.8586C5.23261 15.1318 5.67561 15.1318 5.94884 14.8586L13.6646 7.14277L13.6646 11.3906C13.6647 11.7769 14.4631 13.4349 14.8494 13.4349C15.2358 13.4349 15.0638 11.7769 15.0638 11.3905L15.0638 5.45369C15.0637 5.06735 14.7506 4.75418 14.3642 4.7541L8.42738 4.7541C8.0235 4.75902 6.35447 4.48622 6.36416 4.94965Z" /></g></svg>                                            </a>
-                                                                            </div>
-                                </div>
-                            </div><?php endforeach; ?>
-                                                            </div>
+                    <div class="right-content">
+                        <?php if (!empty($s['lead'])): ?>
+                            <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($s['btn_text'])): ?>
+                            <a class="view-more-btn" href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>">
+                                <?php echo esc_html($s['btn_text']); ?> <?php echo $arrow_svg; ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <div class="row gy-4">
+            <?php foreach ($items as $i => $item):
+                $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
+                $cs_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
+            ?><div class="<?php echo esc_attr($col_class); ?> fade_anim" data-delay=".<?php echo $i + 1; ?>" data-duration="2" data-ease="bounce">
+                <div class="case-study-card style-2">
+                    <div class="case-study-img-wrap">
+                        <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
+                            <div class="shape-hover-img" data-displacement="<?php echo esc_url($disp_url); ?>" data-intensity="0.6" data-speedin="1" data-speedout="1">
+                                <img <?php echo $this->img_attrs($cs_img); ?> src="<?php echo esc_url($cs_img); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
+                            </div>
+                        </a>
+                        <?php if (!empty($item['badge'])): ?>
+                            <div class="batch">
+                                <span><?php echo esc_html($item['badge']); ?></span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="case-study-content">
+                        <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title'] ?? ''); ?></a></h3>
+                        <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
+                        <ul>
+                            <li>
+                                <div class="counter-content">
+                                    <div class="number">
+                                        <span class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></span>
+                                        <span><?php echo esc_html($item['m1_suf'] ?? ''); ?></span>
+                                    </div>
+                                    <p><?php echo esc_html($item['m1_lbl'] ?? ''); ?></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="counter-content">
+                                    <div class="number">
+                                        <span class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></span>
+                                        <span><?php echo esc_html($item['m2_suf'] ?? ''); ?></span>
+                                    </div>
+                                    <p><?php echo esc_html($item['m2_lbl'] ?? ''); ?></p>
+                                </div>
+                            </li>
+                        </ul>
+                        <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
+                            <?php echo esc_html($item['btn_text'] ?? ''); ?> <?php echo $arrow_svg; ?>
+                        </a>
+                    </div>
+                </div>
+            </div><?php endforeach; ?>
+        </div>
+    </div>
+</div>
             <?php
         }
     }
@@ -1207,7 +1403,8 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $images = (array) ($s['images'] ?? []);
-            $bg_url = $s['bg']['url'] ?? '';
+            $default_images = $this->get_controls('images')['default'] ?? [];
+            $bg_url = $this->resolve_media($s['bg']['url'] ?? '', '/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/footer-top-bg.webp');
             $bg_style = ($bg_url && strpos($bg_url, 'footer-top-bg.webp') === false)
                 ? ' style="background-image: url(' . esc_url($bg_url) . ');"'
                 : '';
@@ -1239,13 +1436,14 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
 
                             <?php if (!empty($images)): ?>
                             <ul class="img-list">
-                                <?php foreach ($images as $img_item):
-                                    $img_url = $img_item['img']['url'] ?? '';
+                                <?php foreach ($images as $i => $img_item):
+                                    $fb = $default_images[$i]['img']['url'] ?? ($default_images[0]['img']['url'] ?? '');
+                                    $img_url = $this->resolve_media($img_item['img']['url'] ?? '', $fb);
                                     if (!$img_url) {
                                         continue;
                                     }
                                 ?>
-                                <li><img decoding="async" src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($img_item['alt'] ?? 'image'); ?>"></li>
+                                <li><img <?php echo $this->img_attrs($img_url); ?> src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($img_item['alt'] ?? 'image'); ?>"></li>
                                 <?php endforeach; ?>
                             </ul>
                             <?php endif; ?>
@@ -1370,13 +1568,18 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         </div>
 
         <div class="row gy-4">
-            <?php foreach ($items as $i => $item): ?>
+            <?php $default_items = $this->get_controls('items')['default'] ?? [];
+            $disp_url = $this->resolve_media('/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png');
+            foreach ($items as $i => $item):
+                $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
+                $pp_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
+            ?>
             <div class="col-lg-4 col-md-6 fade_anim" data-delay=".<?php echo $i + 1; ?>" data-duration="2" data-ease="bounce">
                 <div class="case-study-card style-2">
                     <div class="case-study-img-wrap">
                         <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
-                            <div class="shape-hover-img" data-displacement="/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png" data-intensity="0.6" data-speedin="1" data-speedout="1">
-                                <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
+                            <div class="shape-hover-img" data-displacement="<?php echo esc_url($disp_url); ?>" data-intensity="0.6" data-speedin="1" data-speedout="1">
+                                <img <?php echo $this->img_attrs($pp_img); ?> src="<?php echo esc_url($pp_img); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
                             </div>
                         </a>
                         <?php if (!empty($item['badge'])): ?>
@@ -1393,7 +1596,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                             <li>
                                 <div class="counter-content">
                                     <div class="number">
-                                        <h2 class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></h2>
+                                        <span class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></span>
                                         <span><?php echo esc_html($item['m1_suf'] ?? ''); ?></span>
                                     </div>
                                     <p><?php echo esc_html($item['m1_lbl'] ?? ''); ?></p>
@@ -1402,7 +1605,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                             <li>
                                 <div class="counter-content">
                                     <div class="number">
-                                        <h2 class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></h2>
+                                        <span class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></span>
                                         <span><?php echo esc_html($item['m2_suf'] ?? ''); ?></span>
                                     </div>
                                     <p><?php echo esc_html($item['m2_lbl'] ?? ''); ?></p>
@@ -1519,15 +1722,19 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                     <div class="col-lg-4 col-md-5 d-md-block d-none">
                         <div class="our-work-img">
                             <ul>
-                                <?php foreach ($items as $i => $item): ?>
+                                <?php $default_items = $this->get_controls('items')['default'] ?? [];
+                                foreach ($items as $i => $item):
+                                    $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
+                                    $sol_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
+                                ?>
                                 <li class="<?php echo $i === 0 ? 'active' : ''; ?>">
                                     <div class="single-img">
-                                        <img decoding="async" src="<?php echo esc_url($item['img']['url'] ?? ''); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
+                                        <img <?php echo $this->img_attrs($sol_img); ?> src="<?php echo esc_url($sol_img); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
                                     </div>
                                     <div class="counter-wrap">
                                         <div class="counter-content">
                                             <div class="number">
-                                                <h3><?php echo esc_html($item['pct'] ?? ''); ?></h3>
+                                                <span class="pct-num"><?php echo esc_html($item['pct'] ?? ''); ?></span>
                                                 <span>%</span>
                                             </div>
                                             <span><?php echo esc_html($item['metric'] ?? ''); ?></span>
@@ -1549,11 +1756,11 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                     <ul>
                                         <?php foreach ($items as $i => $item): ?>
                                         <li class="<?php echo $i === 0 ? 'active ' : ''; ?>fade_anim" data-delay=".2" data-fade-from="top">
-                                            <h2>
+                                            <h3>
                                                 <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
                                                     <?php echo esc_html($item['title'] ?? ''); ?>
                                                 </a>
-                                            </h2>
+                                            </h3>
                                             <div class="our-work-content">
                                                 <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
                                             </div>
@@ -1681,11 +1888,11 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                 $is_first = ($i === 0);
                             ?>
                             <div class="accordion-item">
-                                <h2 class="accordion-header" id="<?php echo $item_id; ?>-head">
+                                <h3 class="accordion-header" id="<?php echo $item_id; ?>-head">
                                     <button class="accordion-button<?php echo $is_first ? '' : ' collapsed'; ?>" type="button" data-bs-toggle="collapse" data-bs-target="#<?php echo $item_id; ?>-body" aria-expanded="<?php echo $is_first ? 'true' : 'false'; ?>" aria-controls="<?php echo $item_id; ?>-body">
                                         <?php echo esc_html($item['question'] ?? ''); ?>
                                     </button>
-                                </h2>
+                                </h3>
                                 <div id="<?php echo $item_id; ?>-body" class="accordion-collapse collapse<?php echo $is_first ? ' show' : ''; ?>" aria-labelledby="<?php echo $item_id; ?>-head" data-bs-parent="#<?php echo $acc_id; ?>">
                                     <div class="accordion-body">
                                         <?php echo esc_html($item['answer'] ?? ''); ?>
@@ -1701,6 +1908,31 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
     </div>
 </div>
             <?php
+            $is_preview = function_exists('softro_is_elementor_preview') && softro_is_elementor_preview();
+            if (!$is_preview && !empty($items)) {
+                $faq_entities = [];
+                foreach ($items as $item) {
+                    $q = trim(wp_strip_all_tags($item['question'] ?? ''));
+                    $a = trim(wp_strip_all_tags($item['answer'] ?? ''));
+                    if ($q !== '' && $a !== '') {
+                        $faq_entities[] = [
+                            '@type' => 'Question',
+                            'name' => $q,
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => $a,
+                            ],
+                        ];
+                    }
+                }
+                if (!empty($faq_entities)) {
+                    echo "\n" . '<script type="application/ld+json">' . wp_json_encode([
+                        '@context' => 'https://schema.org',
+                        '@type' => 'FAQPage',
+                        'mainEntity' => $faq_entities,
+                    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+                }
+            }
         }
     }
 

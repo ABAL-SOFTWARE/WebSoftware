@@ -373,49 +373,85 @@
                     },
                     "items": [
                         {
-                            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"50\" height=\"50\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 3 3 6-6\"/><path d=\"M16 7h4v4\"/></svg>",
-                            "title": "Ahorro de tiempo masivo",
                             "url": {
                                 "url": "https://wa.me/51986713925?text=Hola,%20quiero%20ahorrar%20tiempo%20automatizando%20procesos."
                             },
+                            "title": "Ahorro de tiempo masivo",
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/case-st-12-650x510.webp"
+                            },
+                            "badge": "Productividad",
                             "desc": "Automatiza reportes, cotizaciones y flujos operativos que antes tomaban horas en Excel.",
+                            "m1_num": "70",
+                            "m1_suf": "%",
+                            "m1_lbl": "Menos tiempo operativo",
+                            "m2_num": "4",
+                            "m2_suf": "x",
+                            "m2_lbl": "Más velocidad de gestión",
                             "btn_text": "Ver cómo funciona",
                             "_id": "b3n_a1"
                         },
                         {
-                            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"50\" height=\"50\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 12l2 2 4-4\"/></svg>",
-                            "title": "Cero errores de digitación",
                             "url": {
                                 "url": "https://wa.me/51986713925?text=Hola,%20quiero%20eliminar%20errores%20de%20digitacion%20en%20mi%20empresa."
                             },
+                            "title": "Cero errores de digitación",
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/case-st-11-650x510.webp"
+                            },
+                            "badge": "Precisión",
                             "desc": "Validaciones automáticas y datos centralizados para evitar duplicidades y fallos humanos.",
+                            "m1_num": "0",
+                            "m1_suf": "%",
+                            "m1_lbl": "Errores de digitación",
+                            "m2_num": "100",
+                            "m2_suf": "%",
+                            "m2_lbl": "Datos centralizados",
                             "btn_text": "Eliminar errores",
                             "_id": "b3n_a2"
                         },
                         {
-                            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"50\" height=\"50\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z\"/><path d=\"M9 12l2 2 4-4\"/></svg>",
-                            "title": "Control total de tu información",
                             "url": {
                                 "url": "https://wa.me/51986713925?text=Hola,%20quiero%20tener%20control%20total%20de%20mi%20informacion."
                             },
+                            "title": "Control total de tu información",
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/case-st-10-650x510.webp"
+                            },
+                            "badge": "Visibilidad",
                             "desc": "Indicadores en tiempo real, permisos por usuario y auditoría completa desde cualquier lugar.",
+                            "m1_num": "24",
+                            "m1_suf": "/7",
+                            "m1_lbl": "Monitoreo en vivo",
+                            "m2_num": "100",
+                            "m2_suf": "%",
+                            "m2_lbl": "Trazabilidad y auditoría",
                             "btn_text": "Ver tablero",
                             "_id": "b3n_a3"
                         },
                         {
-                            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"50\" height=\"50\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\"/><path d=\"M9 21H3v-6\"/><path d=\"M21 3l-7 7\"/><path d=\"M3 21l7-7\"/></svg>",
-                            "title": "Escalabilidad asegurada",
                             "url": {
                                 "url": "https://wa.me/51986713925?text=Hola,%20busco%20un%20software%20escalable%20para%20mi%20negocio."
                             },
+                            "title": "Escalabilidad asegurada",
+                            "img": {
+                                "url": "/wp-content/themes/softro-wp/assets/uploads/uploads/2026/03/our-work-img.webp"
+                            },
+                            "badge": "Crecimiento",
                             "desc": "Arquitectura preparada para crecer en sucursales, usuarios y módulos sin licencias por asiento.",
+                            "m1_num": "99",
+                            "m1_suf": "%",
+                            "m1_lbl": "Disponibilidad cloud",
+                            "m2_num": "0",
+                            "m2_suf": "",
+                            "m2_lbl": "Licencias por usuario",
                             "btn_text": "Escalar ahora",
                             "_id": "b3n_a4"
                         }
                     ]
                 },
                 "elements": [],
-                "widgetType": "softro_services"
+                "widgetType": "softro_case_study"
             }
         ],
         "isInner": false

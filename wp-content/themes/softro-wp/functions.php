@@ -73,9 +73,7 @@ function softro_enqueue_assets() {
         'softro-matter' => 'matter.min.js',
         'softro-throwable-helper' => 'throwable-helper.js',
         'softro-throwable' => 'Throwable.min.js',
-        'softro-three' => 'three.js',
         'softro-hero-cubes' => 'alesstec-hero-cubes.js',
-        'softro-hover-effect' => 'hover-effect.umd.js',
         'softro-custom' => 'custom.js',
     ];
 
@@ -165,29 +163,33 @@ add_filter('style_loader_tag', function ($html, $handle, $href, $media) {
     return $async_html . '<noscript>' . $html . '</noscript>';
 }, 10, 4);
 
-require_once get_template_directory() . '/includes/elementor-widgets.php';
+if (!defined('SOFTRO_WIDGETS_LOADED')) {
+    require_once get_template_directory() . '/includes/elementor-widgets.php';
+}
 
 /**
  * Validación de correo electrónico existente (formato + dominio no desechable + registro DNS MX/A).
  */
-function alesstec_validate_email_ajax() {
-    $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
-    if (empty($email) || !is_email($email)) {
-        wp_send_json(['valid' => false, 'message' => 'El formato del correo electrónico no es válido.']);
-    }
+if (!function_exists('alesstec_validate_email_ajax')) {
+    function alesstec_validate_email_ajax() {
+        $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+        if (empty($email) || !is_email($email)) {
+            wp_send_json(['valid' => false, 'message' => 'El formato del correo electrónico no es válido.']);
+        }
 
-    $parts = explode('@', $email);
-    $domain = strtolower(end($parts));
-    $disposable = ['mailinator.com', 'yopmail.com', 'tempmail.com', 'guerrillamail.com', '10minutemail.com', 'trashmail.com', 'fakeinbox.com'];
-    if (in_array($domain, $disposable, true)) {
-        wp_send_json(['valid' => false, 'message' => 'Por favor usa un correo real (no temporal).']);
-    }
+        $parts = explode('@', $email);
+        $domain = strtolower(end($parts));
+        $disposable = ['mailinator.com', 'yopmail.com', 'tempmail.com', 'guerrillamail.com', '10minutemail.com', 'trashmail.com', 'fakeinbox.com'];
+        if (in_array($domain, $disposable, true)) {
+            wp_send_json(['valid' => false, 'message' => 'Por favor usa un correo real (no temporal).']);
+        }
 
-    if (!function_exists('checkdnsrr') || (!checkdnsrr($domain, 'MX') && !checkdnsrr($domain, 'A'))) {
-        wp_send_json(['valid' => false, 'message' => 'El dominio de correo (@' . $domain . ') no existe o no recibe correos.']);
-    }
+        if (!function_exists('checkdnsrr') || (!checkdnsrr($domain, 'MX') && !checkdnsrr($domain, 'A'))) {
+            wp_send_json(['valid' => false, 'message' => 'El dominio de correo (@' . $domain . ') no existe o no recibe correos.']);
+        }
 
-    wp_send_json(['valid' => true, 'message' => 'Correo verificado.']);
+        wp_send_json(['valid' => true, 'message' => 'Correo verificado.']);
+    }
+    add_action('wp_ajax_alesstec_validate_email', 'alesstec_validate_email_ajax');
+    add_action('wp_ajax_nopriv_alesstec_validate_email', 'alesstec_validate_email_ajax');
 }
-add_action('wp_ajax_alesstec_validate_email', 'alesstec_validate_email_ajax');
-add_action('wp_ajax_nopriv_alesstec_validate_email', 'alesstec_validate_email_ajax');
