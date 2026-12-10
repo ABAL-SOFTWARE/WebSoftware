@@ -67,7 +67,6 @@ function softro_enqueue_assets() {
         'softro-marquee' => 'jquery.marquee.min.js',
         'softro-gsap' => 'gsap.min.js',
         'softro-scrolltrigger' => 'ScrollTrigger.min.js',
-        'softro-scrollsmoother' => 'ScrollSmoother.min.js',
         'softro-splittext' => 'SplitText.min.js',
         'softro-fancybox' => 'jquery.fancybox.min.js',
         'softro-matter' => 'matter.min.js',

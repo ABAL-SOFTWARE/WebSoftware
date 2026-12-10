@@ -542,14 +542,14 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                     </div>
                 </div>
             </div>
-            <div class="row gx-xxl-4 gx-lg-3 g-4 gy-4">
+            <div class="alesstec-benefits-track">
                 <?php foreach ($items as $i => $item):
                     $badge = trim((string) ($item['badge'] ?? ''));
                     if ($badge === '' && isset($default_badges[$i])) {
                         $badge = $default_badges[$i];
                     }
                     $step_num = str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
-                ?><div class="col-xl-3 col-lg-6 col-sm-6 fade_anim" data-delay="0.<?php echo ($i % 4) + 1; ?>">
+                ?><div class="alesstec-benefits-item">
                     <div class="service-card style-2">
                         <div class="service-card-content">
                             <div class="service-card-top">
@@ -568,7 +568,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                             <div class="service-card-footer">
                                 <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
                                     <?php echo esc_html($item['btn_text']); ?>
-                                    <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                                         <g>
                                             <path d="M6.36416 4.94971C6.37964 5.45636 8.04642 6.14449 8.42737 6.15336L12.6752 6.15336L4.95937 13.8691C4.68614 14.1424 4.68613 14.5854 4.95937 14.8586C5.23261 15.1319 5.67561 15.1319 5.94884 14.8586L13.6646 7.14283L13.6646 11.3906C13.6647 11.777 14.4631 13.4349 14.8494 13.435C15.2358 13.4349 15.0638 11.777 15.0638 11.3906L15.0638 5.45375C15.0637 5.06741 14.7506 4.75424 14.3642 4.75416L8.42738 4.75416C8.0235 4.75908 6.35447 4.48628 6.36416 4.94971Z"></path>
                                         </g>
@@ -1065,7 +1065,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $items = (array) ($s['items'] ?? []);
-            $col_class = (count($items) === 4) ? 'col-lg-6 col-md-6' : 'col-lg-4 col-md-6';
+            $col_class = (count($items) === 4) ? 'col-xl-3 col-lg-6 col-md-6' : 'col-lg-4 col-md-6';
             $default_items = $this->get_controls('items')['default'] ?? [];
             $disp_url = $this->resolve_media('/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png');
             $arrow_svg = '<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.36416 4.94965C6.37964 5.4563 8.04642 6.14443 8.42737 6.1533L12.6752 6.1533L4.95937 13.8691C4.68614 14.1423 4.68613 14.5853 4.95937 14.8586C5.23261 15.1318 5.67561 15.1318 5.94884 14.8586L13.6646 7.14277L13.6646 11.3906C13.6647 11.7769 14.4631 13.4349 14.8494 13.4349C15.2358 13.4349 15.0638 11.7769 15.0638 11.3905L15.0638 5.45369C15.0637 5.06735 14.7506 4.75418 14.3642 4.7541L8.42738 4.7541C8.0235 4.75902 6.35447 4.48622 6.36416 4.94965Z" /></g></svg>';
@@ -1093,57 +1093,98 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             </div>
         </div>
 
-        <div class="row gy-4">
-            <?php foreach ($items as $i => $item):
-                $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
-                $cs_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
-            ?><div class="<?php echo esc_attr($col_class); ?> fade_anim" data-delay=".<?php echo $i + 1; ?>" data-duration="2" data-ease="bounce">
-                <div class="case-study-card style-2">
-                    <div class="case-study-img-wrap">
-                        <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
-                            <div class="shape-hover-img" data-displacement="<?php echo esc_url($disp_url); ?>" data-intensity="0.6" data-speedin="1" data-speedout="1">
-                                <img <?php echo $this->img_attrs($cs_img); ?> src="<?php echo esc_url($cs_img); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
-                            </div>
-                        </a>
-                        <?php if (!empty($item['badge'])): ?>
-                            <div class="batch">
-                                <span><?php echo esc_html($item['badge']); ?></span>
-                            </div>
-                        <?php endif; ?>
-                    </div>
+        <div class="swiper alesstec-case-slider">
+            <div class="swiper-wrapper">
+                <?php foreach ($items as $i => $item):
+                    $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
+                    $cs_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
+                ?><div class="swiper-slide">
+                    <div class="case-study-card style-2">
+                        <div class="case-study-img-wrap">
+                            <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
+                                <div class="shape-hover-img" data-displacement="<?php echo esc_url($disp_url); ?>" data-intensity="0.6" data-speedin="1" data-speedout="1">
+                                    <img <?php echo $this->img_attrs($cs_img); ?> src="<?php echo esc_url($cs_img); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
+                                </div>
+                            </a>
+                            <?php if (!empty($item['badge'])): ?>
+                                <div class="batch">
+                                    <span><?php echo esc_html($item['badge']); ?></span>
+                                </div>
+                            <?php endif; ?>
+                        </div>
 
-                    <div class="case-study-content">
-                        <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title'] ?? ''); ?></a></h3>
-                        <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
-                        <ul>
-                            <li>
-                                <div class="counter-content">
-                                    <div class="number">
-                                        <span class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></span>
-                                        <span><?php echo esc_html($item['m1_suf'] ?? ''); ?></span>
+                        <div class="case-study-content">
+                            <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title'] ?? ''); ?></a></h3>
+                            <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
+                            <ul>
+                                <li>
+                                    <div class="counter-content">
+                                        <div class="number">
+                                            <span class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></span>
+                                            <span><?php echo esc_html($item['m1_suf'] ?? ''); ?></span>
+                                        </div>
+                                        <p><?php echo esc_html($item['m1_lbl'] ?? ''); ?></p>
                                     </div>
-                                    <p><?php echo esc_html($item['m1_lbl'] ?? ''); ?></p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="counter-content">
-                                    <div class="number">
-                                        <span class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></span>
-                                        <span><?php echo esc_html($item['m2_suf'] ?? ''); ?></span>
+                                </li>
+                                <li>
+                                    <div class="counter-content">
+                                        <div class="number">
+                                            <span class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></span>
+                                            <span><?php echo esc_html($item['m2_suf'] ?? ''); ?></span>
+                                        </div>
+                                        <p><?php echo esc_html($item['m2_lbl'] ?? ''); ?></p>
                                     </div>
-                                    <p><?php echo esc_html($item['m2_lbl'] ?? ''); ?></p>
-                                </div>
-                            </li>
-                        </ul>
-                        <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
-                            <?php echo esc_html($item['btn_text'] ?? ''); ?> <?php echo $arrow_svg; ?>
-                        </a>
+                                </li>
+                            </ul>
+                            <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
+                                <?php echo esc_html($item['btn_text'] ?? ''); ?> <?php echo $arrow_svg; ?>
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </div><?php endforeach; ?>
+                </div><?php endforeach; ?>
+            </div>
         </div>
     </div>
 </div>
+<script>
+(function(){
+  function initCaseAutoScroll(root) {
+    if (typeof window.Swiper === 'undefined') return;
+    var scope = root || document;
+    scope.querySelectorAll('.alesstec-case-slider').forEach(function(el) {
+      if (el.swiper) return;
+      new window.Swiper(el, {
+        slidesPerView: 1.15,
+        spaceBetween: 16,
+        loop: true,
+        speed: 900,
+        grabCursor: true,
+        autoplay: {
+          delay: 2600,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
+        },
+        breakpoints: {
+          640:  { slidesPerView: 2, spaceBetween: 20 },
+          992:  { slidesPerView: 3, spaceBetween: 24 }
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ initCaseAutoScroll(); });
+  } else {
+    initCaseAutoScroll();
+  }
+  window.addEventListener('elementor/frontend/init', function(){
+    if (window.elementorFrontend && window.elementorFrontend.hooks) {
+      window.elementorFrontend.hooks.addAction('frontend/element_ready/softro_case_study.default', function($scope){
+        initCaseAutoScroll($scope && $scope[0] ? $scope[0] : document);
+      });
+    }
+  });
+})();
+</script>
             <?php
         }
     }
