@@ -1065,12 +1065,9 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
         protected function render() {
             $s = $this->get_settings_for_display();
             $items = (array) ($s['items'] ?? []);
-            $col_class = (count($items) === 4) ? 'col-xl-3 col-lg-6 col-md-6' : 'col-lg-4 col-md-6';
-            $default_items = $this->get_controls('items')['default'] ?? [];
-            $disp_url = $this->resolve_media('/wp-content/themes/softro-wp/assets/uploads/themes/softro/assets/image/start-up/hover-img-shape2.png');
-            $arrow_svg = '<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g><path d="M6.36416 4.94965C6.37964 5.4563 8.04642 6.14443 8.42737 6.1533L12.6752 6.1533L4.95937 13.8691C4.68614 14.1423 4.68613 14.5853 4.95937 14.8586C5.23261 15.1318 5.67561 15.1318 5.94884 14.8586L13.6646 7.14277L13.6646 11.3906C13.6647 11.7769 14.4631 13.4349 14.8494 13.4349C15.2358 13.4349 15.0638 11.7769 15.0638 11.3905L15.0638 5.45369C15.0637 5.06735 14.7506 4.75418 14.3642 4.7541L8.42738 4.7541C8.0235 4.75902 6.35447 4.48622 6.36416 4.94965Z" /></g></svg>';
+            $variants = ['', 'two', 'three', 'four'];
             ?>
-<div class="case-study-section style-2">
+<div class="roadmap-section">
     <div class="container">
         <div class="row">
             <div class="col-lg-12 mb-60">
@@ -1079,112 +1076,29 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                         <span><?php echo esc_html($s['subtitle'] ?? ''); ?></span>
                         <h2 class="text-anim"><?php echo esc_html($s['title'] ?? ''); ?></h2>
                     </div>
-                    <div class="right-content">
-                        <?php if (!empty($s['lead'])): ?>
-                            <p class="text-anim"><?php echo esc_html($s['lead']); ?></p>
-                        <?php endif; ?>
-                        <?php if (!empty($s['btn_text'])): ?>
-                            <a class="view-more-btn" href="<?php echo esc_url($s['btn_url']['url'] ?? '#'); ?>">
-                                <?php echo esc_html($s['btn_text']); ?> <?php echo $arrow_svg; ?>
-                            </a>
-                        <?php endif; ?>
-                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="swiper alesstec-case-slider">
-            <div class="swiper-wrapper">
-                <?php foreach ($items as $i => $item):
-                    $def_item = $default_items[$i] ?? ($default_items[0] ?? []);
-                    $cs_img = $this->resolve_media($item['img']['url'] ?? '', $def_item['img']['url'] ?? '');
-                ?><div class="swiper-slide">
-                    <div class="case-study-card style-2">
-                        <div class="case-study-img-wrap">
-                            <a class="case-study-img shape-hover-item" href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>">
-                                <div class="shape-hover-img" data-displacement="<?php echo esc_url($disp_url); ?>" data-intensity="0.6" data-speedin="1" data-speedout="1">
-                                    <img <?php echo $this->img_attrs($cs_img); ?> src="<?php echo esc_url($cs_img); ?>" alt="<?php echo esc_attr($item['title'] ?? ''); ?>">
-                                </div>
-                            </a>
-                            <?php if (!empty($item['badge'])): ?>
-                                <div class="batch">
-                                    <span><?php echo esc_html($item['badge']); ?></span>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="case-study-content">
-                            <h3><a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>"><?php echo esc_html($item['title'] ?? ''); ?></a></h3>
-                            <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
-                            <ul>
-                                <li>
-                                    <div class="counter-content">
-                                        <div class="number">
-                                            <span class="counter"><?php echo esc_html($item['m1_num'] ?? ''); ?></span>
-                                            <span><?php echo esc_html($item['m1_suf'] ?? ''); ?></span>
-                                        </div>
-                                        <p><?php echo esc_html($item['m1_lbl'] ?? ''); ?></p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="counter-content">
-                                        <div class="number">
-                                            <span class="counter"><?php echo esc_html($item['m2_num'] ?? ''); ?></span>
-                                            <span><?php echo esc_html($item['m2_suf'] ?? ''); ?></span>
-                                        </div>
-                                        <p><?php echo esc_html($item['m2_lbl'] ?? ''); ?></p>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="<?php echo esc_url($item['url']['url'] ?? '#'); ?>" class="view-details-btn">
-                                <?php echo esc_html($item['btn_text'] ?? ''); ?> <?php echo $arrow_svg; ?>
-                            </a>
-                        </div>
-                    </div>
-                </div><?php endforeach; ?>
-            </div>
+        <div class="row g-4">
+            <?php foreach ($items as $i => $item):
+                $variant = $variants[$i % 4];
+                $card_url = $item['url']['url'] ?? '';
+            ?><div class="col-xl-3 col-lg-6 col-md-6 fade_anim" data-delay=".<?php echo ($i % 4) + 1; ?>">
+                <div class="roadmap-card<?php echo $variant ? ' ' . esc_attr($variant) : ''; ?>">
+                    <h3>
+                        <?php if (!empty($card_url) && $card_url !== '#'): ?>
+                            <a href="<?php echo esc_url($card_url); ?>"><?php echo esc_html($item['title'] ?? ''); ?></a>
+                        <?php else: ?>
+                            <?php echo esc_html($item['title'] ?? ''); ?>
+                        <?php endif; ?>
+                    </h3>
+                    <p><?php echo esc_html($item['desc'] ?? ''); ?></p>
+                </div>
+            </div><?php endforeach; ?>
         </div>
     </div>
 </div>
-<script>
-(function(){
-  function initCaseAutoScroll(root) {
-    if (typeof window.Swiper === 'undefined') return;
-    var scope = root || document;
-    scope.querySelectorAll('.alesstec-case-slider').forEach(function(el) {
-      if (el.swiper) return;
-      new window.Swiper(el, {
-        slidesPerView: 1.15,
-        spaceBetween: 16,
-        loop: true,
-        speed: 900,
-        grabCursor: true,
-        autoplay: {
-          delay: 2600,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true
-        },
-        breakpoints: {
-          640:  { slidesPerView: 2, spaceBetween: 20 },
-          992:  { slidesPerView: 3, spaceBetween: 24 }
-        }
-      });
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function(){ initCaseAutoScroll(); });
-  } else {
-    initCaseAutoScroll();
-  }
-  window.addEventListener('elementor/frontend/init', function(){
-    if (window.elementorFrontend && window.elementorFrontend.hooks) {
-      window.elementorFrontend.hooks.addAction('frontend/element_ready/softro_case_study.default', function($scope){
-        initCaseAutoScroll($scope && $scope[0] ? $scope[0] : document);
-      });
-    }
-  });
-})();
-</script>
             <?php
         }
     }
