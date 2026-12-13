@@ -28,8 +28,9 @@ add_filter('body_class', function ($classes) {
 });
 
 function softro_enqueue_assets() {
-    $uri = get_template_directory_uri();
-    $ver = (string) filemtime(get_template_directory() . '/assets/css/alesstec-mobile.css');
+    $uri       = get_template_directory_uri();
+    $theme_dir = get_template_directory();
+    $ver       = (string) @filemtime($theme_dir . '/assets/css/alesstec-mobile.css');
 
     wp_enqueue_style(
         'softro-google-fonts',
@@ -38,49 +39,62 @@ function softro_enqueue_assets() {
         null
     );
     wp_enqueue_style('softro-fa', 'https://use.fontawesome.com/releases/v5.13.0/css/all.css', [], '5.13.0');
-    wp_enqueue_style('softro-fa-shims', 'https://use.fontawesome.com/releases/v5.13.0/css/v4-shims.css', ['softro-fa'], '5.13.0');
 
-    wp_enqueue_style('softro-bundle', $uri . '/assets/css/softro-bundle.css', [], $ver);
+    $bundle_ver = (string) (@filemtime($theme_dir . '/assets/css/softro-bundle.css') ?: $ver);
+    wp_enqueue_style('softro-bundle', $uri . '/assets/css/softro-bundle.css', [], $bundle_ver);
 
-    $theme_dir = get_template_directory();
-    $inline_css = '';
-    foreach (['/assets/css/softro-inline.css', '/assets/css/alesstec-mobile.css', '/assets/css/alesstec-chrome.css'] as $rel_path) {
-        $full_path = $theme_dir . $rel_path;
+    // Encolar CSS adicionales como archivos cacheables en lugar de inyectarlos inline en cada request.
+    $extra_styles = [
+        'softro-inline'   => ['path' => '/assets/css/softro-inline.css', 'deps' => ['softro-bundle']],
+        'alesstec-mobile' => ['path' => '/assets/css/alesstec-mobile.css', 'deps' => ['softro-bundle', 'softro-inline']],
+        'alesstec-chrome' => ['path' => '/assets/css/alesstec-chrome.css', 'deps' => ['alesstec-mobile']],
+    ];
+    foreach ($extra_styles as $handle => $cfg) {
+        $full_path = $theme_dir . $cfg['path'];
         if (is_readable($full_path)) {
-            $inline_css .= "\n" . file_get_contents($full_path);
+            wp_enqueue_style($handle, $uri . $cfg['path'], $cfg['deps'], (string) filemtime($full_path));
         }
-    }
-    if ($inline_css !== '') {
-        wp_add_inline_style('softro-bundle', $inline_css);
     }
 
     wp_enqueue_script('jquery');
+
+    // Dependencias reales + defer para descarga paralela sin bloquear el render inicial.
     $scripts = [
-        'softro-jquery-effect' => 'jquery-effect.js',
-        'softro-popper' => 'popper.min.js',
-        'softro-bootstrap' => 'bootstrap.min.js',
-        'softro-swiper' => 'el_swiper.min.js',
-        'softro-waypoints' => 'waypoints.js',
-        'softro-counterup' => 'jquery.counterup.min.js',
-        'softro-wow' => 'wow.min.js',
-        'softro-nice-select' => 'jquery.nice-select.min.js',
-        'softro-marquee' => 'jquery.marquee.min.js',
-        'softro-gsap' => 'gsap.min.js',
-        'softro-scrolltrigger' => 'ScrollTrigger.min.js',
-        'softro-splittext' => 'SplitText.min.js',
-        'softro-fancybox' => 'jquery.fancybox.min.js',
-        'softro-matter' => 'matter.min.js',
-        'softro-throwable-helper' => 'throwable-helper.js',
-        'softro-throwable' => 'Throwable.min.js',
-        'softro-hero-cubes' => 'alesstec-hero-cubes.js',
-        'softro-custom' => 'custom.js',
+        'softro-popper'           => ['file' => 'popper.min.js',           'deps' => []],
+        'softro-bootstrap'        => ['file' => 'bootstrap.min.js',        'deps' => ['softro-popper']],
+        'softro-swiper'           => ['file' => 'el_swiper.min.js',        'deps' => []],
+        'softro-waypoints'        => ['file' => 'waypoints.js',            'deps' => ['jquery']],
+        'softro-counterup'        => ['file' => 'jquery.counterup.min.js', 'deps' => ['jquery', 'softro-waypoints']],
+        'softro-wow'              => ['file' => 'wow.min.js',              'deps' => []],
+        'softro-nice-select'      => ['file' => 'jquery.nice-select.min.js', 'deps' => ['jquery']],
+        'softro-marquee'          => ['file' => 'jquery.marquee.min.js',   'deps' => ['jquery']],
+        'softro-gsap'             => ['file' => 'gsap.min.js',             'deps' => []],
+        'softro-scrolltrigger'    => ['file' => 'ScrollTrigger.min.js',    'deps' => ['softro-gsap']],
+        'softro-splittext'        => ['file' => 'SplitText.min.js',        'deps' => ['softro-gsap']],
+        'softro-matter'           => ['file' => 'matter.min.js',           'deps' => []],
+        'softro-throwable-helper' => ['file' => 'throwable-helper.js',     'deps' => ['jquery', 'softro-matter']],
+        'softro-throwable'        => ['file' => 'Throwable.min.js',        'deps' => ['jquery', 'softro-matter', 'softro-throwable-helper']],
+        'softro-hero-cubes'       => ['file' => 'alesstec-hero-cubes.js',  'deps' => []],
+        'softro-custom'           => [
+            'file' => 'custom.js',
+            'deps' => [
+                'jquery', 'softro-bootstrap', 'softro-swiper', 'softro-counterup',
+                'softro-wow', 'softro-nice-select', 'softro-marquee',
+                'softro-scrolltrigger', 'softro-splittext', 'softro-throwable',
+            ],
+        ],
     ];
 
-    $prev = ['jquery'];
-    foreach ($scripts as $handle => $file) {
-        $js_ver = @filemtime($theme_dir . '/assets/js/' . $file);
-        wp_enqueue_script($handle, $uri . '/assets/js/' . $file, $prev, $js_ver ? (string) $js_ver : $ver, true);
-        $prev = [$handle];
+    $script_args = softro_is_elementor_preview() ? true : ['in_footer' => true, 'strategy' => 'defer'];
+    foreach ($scripts as $handle => $cfg) {
+        $js_ver = @filemtime($theme_dir . '/assets/js/' . $cfg['file']);
+        wp_enqueue_script(
+            $handle,
+            $uri . '/assets/js/' . $cfg['file'],
+            $cfg['deps'],
+            $js_ver ? (string) $js_ver : $ver,
+            $script_args
+        );
     }
 
     // Config consumida por custom.js (equivalente al wp_localize_script del tema original)
@@ -139,7 +153,6 @@ add_filter('style_loader_tag', function ($html, $handle, $href, $media) {
     $async_handles = [
         'softro-google-fonts',
         'softro-fa',
-        'softro-fa-shims',
         'elementor-gf-roboto',
         'elementor-gf-robotoslab',
     ];
