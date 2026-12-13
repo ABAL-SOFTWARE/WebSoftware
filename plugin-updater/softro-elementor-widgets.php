@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Alesstec Softro Elementor Widgets
  * Description: Registra los widgets de Elementor, validación AJAX, carga assets de softro-wp y conecta actualizaciones automáticas desde GitHub Releases.
- * Version: 1.3.0
+ * Version: 1.3.2
  * Author: Alesstec
  * Text Domain: softro-wp
  */
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('SOFTRO_EW_VERSION')) {
-    define('SOFTRO_EW_VERSION', '1.3.0');
+    define('SOFTRO_EW_VERSION', '1.3.2');
 }
 
 if (!defined('SOFTRO_EW_FILE')) {

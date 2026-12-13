@@ -252,7 +252,7 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 }
 
 .alesstec-hero-form-head {
-  margin-bottom: 34px;
+  margin-bottom: 22px;
 }
 
 .alesstec-hero-form-head h3 {
@@ -267,13 +267,13 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 .alesstec-hero-form {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 18px;
 }
 
 .alesstec-field-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .alesstec-field-group label {
@@ -283,33 +283,44 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   margin: 0;
 }
 
-.alesstec-hero-form input {
+.alesstec-hero-form input,
+.alesstec-hero-form textarea {
   width: 100%;
-  padding: 16px 18px;
+  padding: 13px 16px;
   border-radius: 8px;
   border: 1px solid #d1d5db !important;
   background: #ffffff !important;
   color: #111827 !important;
   font-size: 15px !important;
+  font-family: inherit;
   line-height: 1.4;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.alesstec-hero-form input::placeholder {
+.alesstec-hero-form textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.alesstec-hero-form input::placeholder,
+.alesstec-hero-form textarea::placeholder {
   color: #6b7280;
 }
 
-.alesstec-hero-form input:focus {
+.alesstec-hero-form input:focus,
+.alesstec-hero-form textarea:focus {
   border-color: #1534cc !important;
   box-shadow: 0 0 0 3px rgba(21, 52, 204, 0.14);
 }
 
-.alesstec-hero-form input.is-error {
+.alesstec-hero-form input.is-error,
+.alesstec-hero-form textarea.is-error {
   border-color: #dc2626 !important;
 }
 
-.alesstec-hero-form input.is-valid {
+.alesstec-hero-form input.is-valid,
+.alesstec-hero-form textarea.is-valid {
   border-color: #16a34a !important;
 }
 
@@ -1148,4 +1159,46 @@ body.dark .alesstec-benefits-track::-webkit-scrollbar-thumb {
 .roadmap-section .roadmap-card h3 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Contenedor blanco que recubre el Hero/video principal (sin margen abajo) */
+.alesstec-hero-frame {
+  background-color: #ffffff;
+  padding: 64px 18px 0;
+}
+
+.alesstec-hero-frame .home2-banner-section {
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+  overflow: hidden !important;
+}
+
+.alesstec-hero-frame .home2-banner-section .video-area {
+  z-index: 0 !important;
+}
+
+.alesstec-hero-frame .home2-banner-section .banner-wrapper-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+body.dark .alesstec-hero-frame {
+  background-color: #0b1120;
+}
+
+@media (max-width: 991px) {
+  .alesstec-hero-frame {
+    padding: 14px 10px 0;
+  }
+  .alesstec-hero-frame .home2-banner-section {
+    border-radius: 16px;
+  }
+}
+
+/* Ajustes cuando hereda el header de alesstec.com (techto-child) */
+@media (min-width: 992px) {
+  body:not(.wp-theme-softro-wp) .alesstec-hero-frame .home2-banner-section {
+    padding-top: 155px !important;
+  }
 }

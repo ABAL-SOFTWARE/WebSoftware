@@ -247,6 +247,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $wa_num = !empty($s['form_whatsapp']) ? preg_replace('/\D+/', '', $s['form_whatsapp']) : '51986713925';
             $cf7_id = !empty($s['form_cf7_id']) ? preg_replace('/\D+/', '', $s['form_cf7_id']) : '6';
             ?>
+            <div class="alesstec-hero-frame">
             <div class="home2-banner-section global-style">
                 <div class="video-area" style="position:absolute;inset:0;width:100%;height:100%;background:#000;">
                     <?php if ($bg_mode === 'video'): ?>
@@ -271,16 +272,20 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                 </div>
                                 <form class="alesstec-hero-form" data-wa="<?php echo esc_attr($wa_num); ?>" data-cf7="<?php echo esc_attr($cf7_id); ?>" data-rest="<?php echo esc_url(rest_url('contact-form-7/v1/contact-forms/')); ?>" data-ajax="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" onsubmit="return window.alesstecHeroSubmit(this, event);">
                                     <div class="alesstec-field-group">
-                                        <label for="alesstec-nombre">Nombre Completo:</label>
-                                        <input id="alesstec-nombre" type="text" name="nombre" placeholder="Ingrese su nombre y apellido" required>
+                                        <label for="alesstec-nombre">Nombre:</label>
+                                        <input id="alesstec-nombre" type="text" name="nombre" placeholder="Ingrese su nombre completo" required>
                                     </div>
                                     <div class="alesstec-field-group">
-                                        <label for="alesstec-correo">Correo Corporativo:</label>
-                                        <input id="alesstec-correo" type="email" name="correo" placeholder="Ingrese su correo corporativo" required onblur="window.alesstecCheckEmail(this)">
+                                        <label for="alesstec-empresa">Empresa:</label>
+                                        <input id="alesstec-empresa" type="text" name="empresa" placeholder="Ingrese el nombre de su empresa" required>
                                     </div>
                                     <div class="alesstec-field-group">
-                                        <label for="alesstec-telefono">Teléfono:</label>
-                                        <input id="alesstec-telefono" type="tel" name="telefono" placeholder="Ingrese su número de contacto" required>
+                                        <label for="alesstec-contacto">Correo o WhatsApp:</label>
+                                        <input id="alesstec-contacto" type="text" name="contacto" placeholder="correo@empresa.com o +51 999 999 999" required onblur="window.alesstecCheckContact(this)">
+                                    </div>
+                                    <div class="alesstec-field-group">
+                                        <label for="alesstec-necesidad">¿Qué necesitas automatizar o desarrollar?</label>
+                                        <textarea id="alesstec-necesidad" name="necesidad" rows="3" placeholder="Cuéntanos brevemente tu proceso, sistema o proyecto" required></textarea>
                                     </div>
                                     <button type="submit" class="primary-btn1 alesstec-hero-submit">
                                         <span><?php echo esc_html($form_btn); ?></span>
@@ -293,6 +298,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                     </div>
                 </div>
             </div>
+            </div>
             <script>
             window.alesstecVerifyEmailRemote = window.alesstecVerifyEmailRemote || async function(form, email) {
                 var ajaxUrl = form.getAttribute('data-ajax') || '/wp-admin/admin-ajax.php';
@@ -304,54 +310,71 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                 });
                 return await res.json();
             };
-            window.alesstecCheckEmail = window.alesstecCheckEmail || async function(input) {
+            window.alesstecCheckContact = window.alesstecCheckContact || async function(input) {
                 var form = input.form;
                 var status = form.querySelector('.alesstec-form-status');
-                var email = (input.value || '').trim();
+                var val = (input.value || '').trim();
                 input.classList.remove('is-error', 'is-valid');
-                if (!email) { status.textContent = ''; return false; }
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-                    input.classList.add('is-error');
-                    status.classList.add('is-error');
-                    status.textContent = 'Ingresa un correo electrónico válido.';
-                    return false;
-                }
-                try {
-                    var data = await window.alesstecVerifyEmailRemote(form, email);
-                    if (!data.valid) {
+                if (!val) { status.textContent = ''; return false; }
+
+                if (val.indexOf('@') !== -1) {
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
                         input.classList.add('is-error');
                         status.classList.add('is-error');
-                        status.textContent = data.message || 'El correo no existe.';
+                        status.textContent = 'Ingresa un correo electrónico válido.';
                         return false;
                     }
-                    input.classList.add('is-valid');
-                    status.classList.remove('is-error');
-                    status.textContent = '';
-                    return true;
-                } catch (err) {
-                    return true;
+                    try {
+                        var data = await window.alesstecVerifyEmailRemote(form, val);
+                        if (!data.valid) {
+                            input.classList.add('is-error');
+                            status.classList.add('is-error');
+                            status.textContent = data.message || 'El correo no existe.';
+                            return false;
+                        }
+                        input.classList.add('is-valid');
+                        status.classList.remove('is-error');
+                        status.textContent = '';
+                        return true;
+                    } catch (err) {
+                        return true;
+                    }
                 }
+
+                var digits = val.replace(/\D/g, '');
+                if (digits.length < 7) {
+                    input.classList.add('is-error');
+                    status.classList.add('is-error');
+                    status.textContent = 'Ingresa un correo válido o un número de WhatsApp.';
+                    return false;
+                }
+                input.classList.add('is-valid');
+                status.classList.remove('is-error');
+                status.textContent = '';
+                return true;
             };
             window.alesstecHeroSubmit = window.alesstecHeroSubmit || async function(form, e) {
                 e.preventDefault();
                 var nombre = (form.nombre.value || '').trim();
-                var correoInput = form.correo;
-                var correo = (correoInput.value || '').trim();
-                var telefono = (form.telefono ? form.telefono.value : '').trim();
+                var empresa = (form.empresa ? form.empresa.value : '').trim();
+                var contactoInput = form.contacto;
+                var contacto = (contactoInput.value || '').trim();
+                var necesidad = (form.necesidad ? form.necesidad.value : '').trim();
                 var wa = form.getAttribute('data-wa') || '51986713925';
                 var status = form.querySelector('.alesstec-form-status');
                 var btn = form.querySelector('.alesstec-hero-submit');
 
                 status.classList.remove('is-error');
-                status.textContent = 'Verificando correo...';
+                status.textContent = contacto.indexOf('@') !== -1 ? 'Verificando correo...' : 'Verificando datos...';
                 if (btn) btn.disabled = true;
 
-                var ok = await window.alesstecCheckEmail(correoInput);
+                var ok = await window.alesstecCheckContact(contactoInput);
                 if (!ok) {
                     if (btn) btn.disabled = false;
                     return false;
                 }
 
+                var isEmail = contacto.indexOf('@') !== -1;
                 var cf7Id = (form.getAttribute('data-cf7') || '').trim();
                 var restBase = form.getAttribute('data-rest') || '/wp-json/contact-form-7/v1/contact-forms/';
                 if (cf7Id) {
@@ -361,9 +384,10 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                         fd.append('_wpcf7', cf7Id);
                         fd.append('_wpcf7_unit_tag', 'wpcf7-f' + cf7Id + '-o1');
                         fd.append('full-name', nombre);
-                        fd.append('your-email', correo);
-                        fd.append('your-phone', telefono);
-                        fd.append('your-message', 'Solicitud de asesoría gratuita desde landing Desarrollo de Software.');
+                        fd.append('your-company', empresa);
+                        fd.append('your-email', isEmail ? contacto : '');
+                        fd.append('your-phone', isEmail ? '' : contacto);
+                        fd.append('your-message', 'Empresa: ' + empresa + ' | Contacto: ' + contacto + ' | Necesidad: ' + necesidad);
                         if (window.grecaptcha && window.wpcf7_recaptcha && window.wpcf7_recaptcha.sitekey) {
                             var token = await window.grecaptcha.execute(window.wpcf7_recaptcha.sitekey, { action: 'contactform' });
                             fd.append('_wpcf7_recaptcha_response', token);
@@ -380,11 +404,11 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                     });
                 }
 
-                var text = 'Hola Alesstec, soy ' + nombre + ' (' + correo + (telefono ? ' / Tel: ' + telefono : '') + '). Quisiera solicitar una asesoría gratuita.';
+                var text = 'Hola Alesstec, soy ' + nombre + (empresa ? ' de ' + empresa : '') + ' (' + contacto + '). Necesito automatizar o desarrollar: ' + necesidad;
                 status.textContent = '¡Listo! Abriendo WhatsApp con tu solicitud...';
                 window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
                 form.reset();
-                correoInput.classList.remove('is-valid', 'is-error');
+                contactoInput.classList.remove('is-valid', 'is-error');
                 return false;
             };
             </script>
