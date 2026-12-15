@@ -174,6 +174,7 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 .home2-banner-section .banner-wrapper .right-content {
   display: flex;
   justify-content: flex-end;
+  align-items: flex-start;
   width: 470px;
   max-width: 100%;
   flex: 0 0 auto;
@@ -183,14 +184,14 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
   max-width: 470px;
   height: fit-content;
-  min-height: 540px;
+  min-height: 0;
+  align-self: flex-start;
   box-sizing: border-box;
   flex-shrink: 0;
-  padding: 36px 34px 34px;
+  padding: 24px 28px 22px;
   border-radius: 16px;
   background: #ffffff;
   border: 1px solid rgba(17, 24, 39, 0.1);
@@ -255,11 +256,11 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 }
 
 .alesstec-hero-form-head {
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .alesstec-hero-form-head h3 {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -270,17 +271,17 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 .alesstec-hero-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .alesstec-field-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .alesstec-field-group label {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #111827;
   margin: 0;
@@ -289,12 +290,13 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 .alesstec-hero-form input,
 .alesstec-hero-form textarea {
   width: 100%;
-  padding: 13px 16px;
+  margin: 0 !important;
+  padding: 10px 14px !important;
   border-radius: 8px;
   border: 1px solid #d1d5db !important;
   background: #ffffff !important;
   color: #111827 !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-family: inherit;
   line-height: 1.4;
   outline: none;
@@ -302,9 +304,9 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 }
 
 .alesstec-hero-form textarea {
-  height: 82px;
-  min-height: 82px;
-  max-height: 82px;
+  height: 96px !important;
+  min-height: 96px !important;
+  max-height: 96px !important;
   resize: none;
   overflow-y: auto;
 }
@@ -333,9 +335,9 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 .alesstec-hero-submit {
   width: 100%;
   justify-content: center;
-  margin-top: 8px;
-  padding-top: 15px;
-  padding-bottom: 15px;
+  margin-top: 4px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   cursor: pointer;
   border: none;
 }
@@ -351,6 +353,10 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.alesstec-form-status:empty {
+  display: none;
 }
 
 .alesstec-form-status.is-error {
