@@ -230,7 +230,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $this->add_control('form_title', ['label' => __('Título Formulario', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Escríbanos:']);
             $this->add_control('form_btn_text', ['label' => __('Texto Botón Formulario', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Solicite Su Asesoría Gratuita']);
             $this->add_control('form_whatsapp', ['label' => __('WhatsApp Destino (solo dígitos)', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '51986713925']);
-            $this->add_control('form_cf7_id', ['label' => __('ID Contact Form 7', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '17558']);
+            $this->add_control('form_cf7_id', ['label' => __('ID Contact Form 7', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '17559']);
             $this->end_controls_section();
             $this->start_controls_section('section_google_tag', [
                 'label' => __('Google Tag / Conversión', 'softro-wp'),
@@ -271,7 +271,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $form_title = !empty($s['form_title']) ? $s['form_title'] : 'Escríbanos:';
             $form_btn = !empty($s['form_btn_text']) ? $s['form_btn_text'] : 'Solicite Su Asesoría Gratuita';
             $wa_num = !empty($s['form_whatsapp']) ? preg_replace('/\D+/', '', $s['form_whatsapp']) : '51986713925';
-            $cf7_id = !empty($s['form_cf7_id']) ? preg_replace('/\D+/', '', $s['form_cf7_id']) : '17558';
+            $cf7_id = !empty($s['form_cf7_id']) ? preg_replace('/\D+/', '', $s['form_cf7_id']) : '17559';
             $google_tag_id = !empty($s['google_tag_id']) ? sanitize_text_field(trim($s['google_tag_id'])) : '';
             $google_event_name = !empty($s['google_event_name']) ? sanitize_text_field(trim($s['google_event_name'])) : 'generate_lead';
             $google_send_to = !empty($s['google_conversion_send_to']) ? sanitize_text_field(trim($s['google_conversion_send_to'])) : '';
