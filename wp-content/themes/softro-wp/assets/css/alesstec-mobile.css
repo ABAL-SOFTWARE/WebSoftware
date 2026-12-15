@@ -268,10 +268,22 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   margin: 0;
 }
 
-.alesstec-hero-form {
+.alesstec-hero-form,
+.alesstec-hero-form-card .wpcf7-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin: 0;
+}
+
+.alesstec-hero-form-card .wpcf7-form p {
+  margin: 0;
+}
+
+.alesstec-hero-form-card .wpcf7-form-control-wrap {
+  display: block;
+  margin-top: 0 !important;
+  width: 100%;
 }
 
 .alesstec-field-group {
@@ -288,7 +300,9 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 }
 
 .alesstec-hero-form input,
-.alesstec-hero-form textarea {
+.alesstec-hero-form textarea,
+.alesstec-hero-form-card .wpcf7-form input:not([type="submit"]),
+.alesstec-hero-form-card .wpcf7-form textarea {
   width: 100%;
   margin: 0 !important;
   padding: 10px 14px !important;
@@ -303,7 +317,8 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.alesstec-hero-form textarea {
+.alesstec-hero-form textarea,
+.alesstec-hero-form-card .wpcf7-form textarea {
   height: 96px !important;
   min-height: 96px !important;
   max-height: 96px !important;
@@ -312,18 +327,23 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 }
 
 .alesstec-hero-form input::placeholder,
-.alesstec-hero-form textarea::placeholder {
+.alesstec-hero-form textarea::placeholder,
+.alesstec-hero-form-card .wpcf7-form input::placeholder,
+.alesstec-hero-form-card .wpcf7-form textarea::placeholder {
   color: #6b7280;
 }
 
 .alesstec-hero-form input:focus,
-.alesstec-hero-form textarea:focus {
+.alesstec-hero-form textarea:focus,
+.alesstec-hero-form-card .wpcf7-form input:not([type="submit"]):focus,
+.alesstec-hero-form-card .wpcf7-form textarea:focus {
   border-color: #1534cc !important;
   box-shadow: 0 0 0 3px rgba(21, 52, 204, 0.14);
 }
 
 .alesstec-hero-form input.is-error,
-.alesstec-hero-form textarea.is-error {
+.alesstec-hero-form textarea.is-error,
+.alesstec-hero-form-card .wpcf7-form .wpcf7-not-valid {
   border-color: #dc2626 !important;
 }
 
@@ -332,14 +352,40 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   border-color: #16a34a !important;
 }
 
-.alesstec-hero-submit {
+.alesstec-hero-form-card .wpcf7-not-valid-tip {
+  font-size: 12px;
+  margin-top: 3px;
+  color: #dc2626;
+}
+
+.alesstec-hero-submit,
+.alesstec-hero-form-card .wpcf7-submit {
   width: 100%;
   justify-content: center;
-  margin-top: 4px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  margin: 4px 0 0 !important;
+  padding: 12px 20px !important;
+  border-radius: 8px;
+  background: #1534cc;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   border: none;
+}
+
+.alesstec-hero-form-card .wpcf7-spinner {
+  display: none;
+}
+
+.alesstec-hero-form-card .wpcf7-response-output {
+  margin: 6px 0 0 !important;
+  padding: 8px 12px !important;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.alesstec-hero-form-card .wpcf7-response-output:empty {
+  display: none;
 }
 
 .alesstec-form-status {
