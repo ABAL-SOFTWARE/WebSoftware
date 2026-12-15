@@ -232,6 +232,32 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $this->add_control('form_whatsapp', ['label' => __('WhatsApp Destino (solo dígitos)', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '51986713925']);
             $this->add_control('form_cf7_id', ['label' => __('ID Contact Form 7 (opcional)', 'softro-wp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '6']);
             $this->end_controls_section();
+            $this->start_controls_section('section_google_tag', [
+                'label' => __('Google Tag / Conversión', 'softro-wp'),
+                'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+            ]);
+            $this->add_control('google_tag_id', [
+                'label'       => __('ID de Google Tag (G- / AW-)', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::TEXT,
+                'default'     => '',
+                'placeholder' => 'G-XXXXXXXXXX o AW-XXXXXXXXX',
+                'description' => __('Opcional. Carga gtag.js y configura este ID si aún no está activo en la página.', 'softro-wp'),
+            ]);
+            $this->add_control('google_event_name', [
+                'label'       => __('Nombre del Evento (GA4)', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::TEXT,
+                'default'     => 'generate_lead',
+                'placeholder' => 'generate_lead',
+                'description' => __('Evento enviado a Google Analytics / dataLayer al enviar el formulario.', 'softro-wp'),
+            ]);
+            $this->add_control('google_conversion_send_to', [
+                'label'       => __('Etiqueta de Conversión (send_to)', 'softro-wp'),
+                'type'        => \Elementor\Controls_Manager::TEXT,
+                'default'     => '',
+                'placeholder' => 'AW-XXXXXXXXX/AbCdEfGhIjK',
+                'description' => __('Opcional. Para Google Ads, dispara gtag("event", "conversion", { send_to }) al enviar el formulario.', 'softro-wp'),
+            ]);
+            $this->end_controls_section();
             $this->add_style_controls('h1, .alesstec-hero-form-card h3', 'p, span');
         }
 
@@ -246,6 +272,9 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             $form_btn = !empty($s['form_btn_text']) ? $s['form_btn_text'] : 'Solicite Su Asesoría Gratuita';
             $wa_num = !empty($s['form_whatsapp']) ? preg_replace('/\D+/', '', $s['form_whatsapp']) : '51986713925';
             $cf7_id = !empty($s['form_cf7_id']) ? preg_replace('/\D+/', '', $s['form_cf7_id']) : '6';
+            $google_tag_id = !empty($s['google_tag_id']) ? sanitize_text_field(trim($s['google_tag_id'])) : '';
+            $google_event_name = !empty($s['google_event_name']) ? sanitize_text_field(trim($s['google_event_name'])) : 'generate_lead';
+            $google_send_to = !empty($s['google_conversion_send_to']) ? sanitize_text_field(trim($s['google_conversion_send_to'])) : '';
             ?>
             <div class="alesstec-hero-frame">
             <div class="home2-banner-section global-style">
@@ -270,7 +299,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                                 <div class="alesstec-hero-form-head">
                                     <h3><?php echo esc_html($form_title); ?></h3>
                                 </div>
-                                <form class="alesstec-hero-form" data-wa="<?php echo esc_attr($wa_num); ?>" data-cf7="<?php echo esc_attr($cf7_id); ?>" data-rest="<?php echo esc_url(rest_url('contact-form-7/v1/contact-forms/')); ?>" data-ajax="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" onsubmit="return window.alesstecHeroSubmit(this, event);">
+                                <form class="alesstec-hero-form" data-wa="<?php echo esc_attr($wa_num); ?>" data-cf7="<?php echo esc_attr($cf7_id); ?>" data-rest="<?php echo esc_url(rest_url('contact-form-7/v1/contact-forms/')); ?>" data-ajax="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" data-gtag-id="<?php echo esc_attr($google_tag_id); ?>" data-gtag-event="<?php echo esc_attr($google_event_name); ?>" data-gtag-send-to="<?php echo esc_attr($google_send_to); ?>" onsubmit="return window.alesstecHeroSubmit(this, event);">
                                     <div class="alesstec-field-group">
                                         <label for="alesstec-nombre">Nombre:</label>
                                         <input id="alesstec-nombre" type="text" name="nombre" placeholder="Ingrese su nombre completo" required>
@@ -300,6 +329,20 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
             </div>
             </div>
             <script>
+            (function() {
+                var tagId = <?php echo wp_json_encode($google_tag_id); ?>;
+                if (!tagId) return;
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+                if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+                    var gs = document.createElement('script');
+                    gs.async = true;
+                    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tagId);
+                    document.head.appendChild(gs);
+                    window.gtag('js', new Date());
+                }
+                window.gtag('config', tagId);
+            })();
             window.alesstecVerifyEmailRemote = window.alesstecVerifyEmailRemote || async function(form, email) {
                 var ajaxUrl = form.getAttribute('data-ajax') || '/wp-admin/admin-ajax.php';
                 var body = new URLSearchParams({ action: 'alesstec_validate_email', email: email });
@@ -397,11 +440,28 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                 }
                 if (btn) btn.disabled = false;
 
+                var gtagEvent = (form.getAttribute('data-gtag-event') || '').trim() || 'generate_lead';
+                var gtagSendTo = (form.getAttribute('data-gtag-send-to') || '').trim();
+                var gtagId = (form.getAttribute('data-gtag-id') || '').trim();
+                var trackParams = {
+                    method: cf7Id ? 'hero_form_cf7_whatsapp' : 'hero_form_whatsapp',
+                    form_id: cf7Id || 'hero'
+                };
+                if (gtagId) {
+                    trackParams.send_to = gtagId;
+                }
                 if (typeof window.alesstecTrackGA4 === 'function') {
-                    window.alesstecTrackGA4('generate_lead', {
-                        method: cf7Id ? 'hero_form_cf7_whatsapp' : 'hero_form_whatsapp',
-                        form_id: cf7Id || 'hero'
-                    });
+                    window.alesstecTrackGA4(gtagEvent, trackParams);
+                } else if (typeof window.gtag === 'function') {
+                    window.gtag('event', gtagEvent, trackParams);
+                }
+                if (gtagSendTo) {
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'conversion', { send_to: gtagSendTo });
+                    } else {
+                        window.dataLayer = window.dataLayer || [];
+                        window.dataLayer.push({ event: 'conversion', send_to: gtagSendTo });
+                    }
                 }
 
                 var text = 'Hola Alesstec, soy ' + nombre + (empresa ? ' de ' + empresa : '') + ' (' + contacto + '). Necesito automatizar o desarrollar: ' + necesidad;

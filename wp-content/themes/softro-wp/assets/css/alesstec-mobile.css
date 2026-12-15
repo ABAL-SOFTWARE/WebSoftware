@@ -186,7 +186,10 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   justify-content: center;
   width: 100%;
   max-width: 470px;
+  height: fit-content;
   min-height: 540px;
+  box-sizing: border-box;
+  flex-shrink: 0;
   padding: 36px 34px 34px;
   border-radius: 16px;
   background: #ffffff;
@@ -299,8 +302,11 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
 }
 
 .alesstec-hero-form textarea {
+  height: 82px;
   min-height: 82px;
-  resize: vertical;
+  max-height: 82px;
+  resize: none;
+  overflow-y: auto;
 }
 
 .alesstec-hero-form input::placeholder,
@@ -341,6 +347,10 @@ body.dark .partner-section .marquee__group a img[src*="bigbox"] {
   color: #1534cc;
   text-align: center;
   min-height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .alesstec-form-status.is-error {
