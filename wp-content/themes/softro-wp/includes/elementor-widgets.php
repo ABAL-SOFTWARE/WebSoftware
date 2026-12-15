@@ -428,14 +428,23 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
                         fd.append('_wpcf7_unit_tag', 'wpcf7-f' + cf7Id + '-o1');
                         fd.append('full-name', nombre);
                         fd.append('your-company', empresa);
-                        fd.append('your-email', isEmail ? contacto : '');
-                        fd.append('your-phone', isEmail ? '' : contacto);
+                        fd.append('your-email', isEmail ? contacto : 'sin-correo@alesstec.com');
+                        fd.append('your-phone', isEmail ? 'No proporcionado' : contacto);
                         fd.append('your-message', 'Empresa: ' + empresa + ' | Contacto: ' + contacto + ' | Necesidad: ' + necesidad);
                         if (window.grecaptcha && window.wpcf7_recaptcha && window.wpcf7_recaptcha.sitekey) {
-                            var token = await window.grecaptcha.execute(window.wpcf7_recaptcha.sitekey, { action: 'contactform' });
-                            fd.append('_wpcf7_recaptcha_response', token);
+                            var rcAction = (window.wpcf7_recaptcha.actions && window.wpcf7_recaptcha.actions.contactform) || 'contactform';
+                            var token = await new Promise(function(resolve) {
+                                window.grecaptcha.ready(function() {
+                                    window.grecaptcha.execute(window.wpcf7_recaptcha.sitekey, { action: rcAction }).then(resolve, function() { resolve(''); });
+                                });
+                            });
+                            if (token) fd.append('_wpcf7_recaptcha_response', token);
                         }
-                        await fetch(restBase + cf7Id + '/feedback', { method: 'POST', body: fd });
+                        var cf7Res = await fetch(restBase + cf7Id + '/feedback', { method: 'POST', body: fd });
+                        var cf7Data = await cf7Res.json().catch(function() { return {}; });
+                        if (cf7Data && cf7Data.status && cf7Data.status !== 'mail_sent') {
+                            console.warn('CF7 response:', cf7Data);
+                        }
                     } catch (err) {}
                 }
                 if (btn) btn.disabled = false;
